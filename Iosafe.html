@@ -1,188 +1,88 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="midnight">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="IoSafe Case Study — A student safety IoT concept with SOS and fall detection by Airiel Rafieq.">
-  <meta name="theme-color" content="#0c0c0d">
-  <title>IoSafe | Airiel Rafieq</title>
-
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IoSafe — Student Safety IoT System · Airiel Rafieq</title>
+  <meta name="description" content="IoSafe — Student Safety IoT System case study.">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
-<body id="top">
-
-  <header class="topbar">
-    <div class="wrap">
-      <a class="brand" href="index.html">Airiel Rafieq<i>.</i></a>
-      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
-      <nav id="main-nav" aria-label="Main navigation">
-        <a href="index.html#about">About</a>
-        <a href="index.html#education">Education</a>
-        <a href="index.html#skills">Skills</a>
-        <a href="index.html#projects">Projects</a>
-        <a href="index.html#activities">Activities</a>
-        <a href="index.html#reflection">Reflection</a>
-        <a href="index.html#contact">Contact</a>
-      </nav>
+<body id="top" data-page="iosafe">
+<a class="skip" href="#main">Skip to content</a>
+<header class="navbar">
+  <nav class="container nav-inner" aria-label="Main">
+    <a class="brand" href="index.html">Airiel Rafieq<span>.</span></a>
+    <ul class="nav-links" id="nav-links"><li><a href="index.html#about">About</a></li><li><a href="index.html#education">Education</a></li><li><a href="index.html#skills">Skills</a></li><li><a href="index.html#projects">Projects</a></li><li><a href="index.html#activities">Activities</a></li><li><a href="index.html#reflection">Reflection</a></li><li><a href="index.html#contact">Contact</a></li></ul>
+    <div class="nav-tools">
+      <label class="sr-only" for="theme-select">Colour theme</label>
+      <select id="theme-select" class="theme-select">
+        <option value="midnight">Midnight Cyan</option>
+        <option value="light">Editorial Light</option>
+        <option value="emerald">Emerald Data</option>
+        <option value="crimson">Classic Crimson</option>
+      </select>
+      <button class="hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
     </div>
-  </header>
+  </nav>
+</header>
 
-  <main>
+<main id="main" class="container project-page">
+  <p><a href="index.html#projects">← All projects</a></p>
+  <div id="project-page-body"><h1>IoSafe — Student Safety IoT System</h1><noscript><p>Please enable JavaScript to view this case study.</p></noscript></div>
+</main>
+<footer class="footer">
+  <div class="container footer-inner">
+    <span>© 2026 Muhammad Airiel Rafieq bin Roslan</span>
+    <span class="mono">SCST1133 — Data Engineering Ecosystem</span>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>
 
-    <section class="case-hero">
-      <div class="wrap">
-        <a class="label back" href="index.html#projects">&larr; Back to projects</a>
-        <span class="label">Project 01 &middot; IoT &amp; Safety</span>
-        <h1>IoSafe &mdash; Student Safety <span>IoT System</span></h1>
-        <p class="lead">
-          A student safety concept designed to help students in college and hostel environments
-          send emergency alerts to wardens and selected contacts.
-        </p>
-        <div class="facts">
-          <div><span class="label">Course</span><strong>CT115 / CT125</strong></div>
-          <div><span class="label">Platform</span><strong>ESP32 &middot; Firebase</strong></div>
-          <div><span class="label">Role</span><strong>Team Leader</strong></div>
-        </div>
+<dialog id="project-modal" class="modal" aria-label="Project case study">
+  <div class="modal-box">
+    <button class="modal-close" type="button" data-close aria-label="Close">&times;</button>
+    <div class="modal-body" id="project-modal-body"></div>
+  </div>
+</dialog>
+
+<dialog id="activity-modal" class="modal" aria-labelledby="activity-modal-title">
+  <div class="modal-box">
+    <button class="modal-close" type="button" data-close aria-label="Close">&times;</button>
+    <div class="modal-body">
+      <p class="label" id="activity-modal-label"></p>
+      <h2 id="activity-modal-title"></h2>
+      <div class="tabs" role="tablist" aria-label="Activity documents">
+        <button type="button" role="tab" id="tab-report" data-tab="report" aria-controls="tab-panel">Report</button>
+        <button type="button" role="tab" id="tab-poster" data-tab="poster" aria-controls="tab-panel">Poster</button>
+        <button type="button" role="tab" id="tab-github" data-tab="github" aria-controls="tab-panel">GitHub Report</button>
       </div>
-    </section>
-
-    <section class="sec" id="overview">
-      <div class="wrap">
-        <div class="sec-title">
-          <span class="label">01 &mdash; Details</span>
-          <h2>Project Overview</h2>
-        </div>
-        <div class="reveal">
-          <div class="two">
-            <div>
-              <span class="label">The Problem</span>
-              <h3>Emergency Delays</h3>
-              <p>Students living in hostels or colleges may not be able to call for help quickly during an emergency such as a fall, an accident or a safety threat.</p>
-            </div>
-            <div>
-              <span class="label">The Solution</span>
-              <h3>IoT Incident Alerting</h3>
-              <p>IoSafe uses an ESP32 microcontroller and sensors to support manual SOS activation and fall or impact detection alongside real-time location tracking for wardens.</p>
-            </div>
-          </div>
-          <div class="poster">
-            <img src="images/posteriosafe.png" alt="IoSafe student safety IoT system poster" loading="lazy">
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="sec" id="contributions">
-      <div class="wrap">
-        <div class="sec-title">
-          <span class="label">02 &mdash; Role</span>
-          <h2>My Contributions</h2>
-        </div>
-        <div class="reveal">
-          <div class="skills">
-            <div class="skill"><h3>Hardware Prototyping</h3><p>Explored ESP32 hardware, sensor wiring, and circuit architecture.</p></div>
-            <div class="skill"><h3>Detection Logic</h3><p>Developed logic for manual SOS buttons and automatic impact/fall triggers.</p></div>
-            <div class="skill"><h3>Web &amp; Database</h3><p>Integrated Firebase to store emergency logs and display warden alerts.</p></div>
-            <div class="skill"><h3>System Design</h3><p>Designed communication flows connecting students, wardens, and location data.</p></div>
-          </div>
-          <div class="about" style="margin-top:40px;">
-            <div class="goal">
-              <span class="label accent">Key Learning</span>
-              <p>IoT architecture, embedded systems, sensor integration, system design, and real-world safety problem-solving.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="sec" id="showcase">
-      <div class="wrap">
-        <div class="sec-title">
-          <span class="label">03 &mdash; Showcase</span>
-          <h2>Photos &amp; Prototype</h2>
-          <p class="sec-intro">Hardware setup, team sessions, and user interface prototype.</p>
-        </div>
-        <div class="reveal">
-          <div class="rows">
-            <article class="edu">
-              <span class="when">Hardware</span>
-              <div>
-                <h3>ESP32 &amp; Circuit Wiring</h3>
-                <p class="d">Breadboard layout connecting emergency push buttons, sensors, and status indicators.</p>
-              </div>
-              <img src="images/setup.JPG" alt="IoSafe ESP32 hardware setup" loading="lazy">
-            </article>
-
-            <article class="edu">
-              <span class="when">Sensors</span>
-              <div>
-                <h3>Wiring &amp; Sensor Calibration</h3>
-                <p class="d">Integration of sensors configured for automatic incident and fall detection.</p>
-              </div>
-              <img src="images/wiring.JPG" alt="IoSafe sensor and wiring" loading="lazy">
-            </article>
-
-            <article class="edu">
-              <span class="when">Teamwork</span>
-              <div>
-                <h3>Development Session</h3>
-                <p class="d">Collaborative testing and troubleshooting hardware behavior with real-time Firebase syncing.</p>
-              </div>
-              <img src="images/meeting%20session.JPG" alt="IoSafe team working on the project" loading="lazy">
-            </article>
-          </div>
-
-          <div class="links" style="max-width:100%;">
-            <a href="https://www.figma.com/proto/5IOFSxGZLOmyzNg72ksN2p/iosafe--Community-?node-id=3-1288&amp;p=f&amp;t=TUGlfXGeeuXaWDKN-1&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;page-id=0%3A1" target="_blank" rel="noopener noreferrer">
-              <span>Interactive Figma Prototype</span>
-              <span>Open Figma &nearr;</span>
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="sec" id="report">
-      <div class="wrap">
-        <div class="sec-title">
-          <span class="label">04 &mdash; Report</span>
-          <h2>Full Documentation</h2>
-          <p class="sec-intro">Read the complete CT125 project report detailing system architecture and results.</p>
-        </div>
-        <div class="reveal">
-          <div class="links" style="max-width:100%; margin-top:0;">
-            <a href="artifacts/CT125_16_P72.pdf" target="_blank" rel="noopener noreferrer">
-              <span>View Report PDF in New Tab</span>
-              <span>CT125_16_P72.pdf &nearr;</span>
-            </a>
-            <a href="artifacts/CT125_16_P72.pdf" download>
-              <span>Download Complete PDF Report</span>
-              <span>Direct Download &darr;</span>
-            </a>
-          </div>
-
-          <div class="nav-row">
-            <a class="btn line" href="index.html#projects">&larr; All Projects</a>
-            <a class="btn solid" href="innomath.html">Next: IoT Smart Math Challenge &rarr;</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <footer>
-    <div class="wrap">
-      <span>&copy; 2026 Muhammad Airiel Rafieq bin Roslan</span>
-      <span>SCST1133 &mdash; Data Engineering Ecosystem</span>
-      <a href="#top">Back to top &uarr;</a>
+      <div id="tab-panel" role="tabpanel" tabindex="0"></div>
     </div>
-  </footer>
+  </div>
+</dialog>
 
+<dialog id="lightbox" class="lightbox" aria-label="Image viewer">
+  <div class="lb-top">
+    <span class="lb-counter" aria-live="polite"></span>
+    <div class="lb-tools">
+      <button type="button" data-lb="out" aria-label="Zoom out">&minus;</button>
+      <span class="lb-level"></span>
+      <button type="button" data-lb="in" aria-label="Zoom in">+</button>
+      <button type="button" data-lb="actual">100%</button>
+      <button type="button" data-lb="fit">Fit</button>
+      <a class="lb-open" target="_blank" rel="noopener">Open Original</a>
+      <button type="button" data-lb="close" aria-label="Close viewer">&times;</button>
+    </div>
+  </div>
+  <div class="lb-stage"><img class="lb-img" alt="" draggable="false"></div>
+  <button type="button" class="lb-nav lb-prev" data-lb="prev" aria-label="Previous image">&#8249;</button>
+  <button type="button" class="lb-nav lb-next" data-lb="next" aria-label="Next image">&#8250;</button>
+  <p class="lb-caption"></p>
+</dialog>
 </body>
 </html>

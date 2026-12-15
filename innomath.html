@@ -1,144 +1,88 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="midnight">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="IoT Smart Math Challenge Case Study — An interactive ESP32 quiz system and web leaderboard built by Airiel Rafieq.">
-  <meta name="theme-color" content="#0c0c0d">
-  <title>IoT Smart Math Challenge | Airiel Rafieq</title>
-
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IoT Smart Math Challenge · Airiel Rafieq</title>
+  <meta name="description" content="IoT Smart Math Challenge case study.">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
-<body id="top">
-
-  <header class="topbar">
-    <div class="wrap">
-      <a class="brand" href="index.html">Airiel Rafieq<i>.</i></a>
-      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
-      <nav id="main-nav" aria-label="Main navigation">
-        <a href="index.html#about">About</a>
-        <a href="index.html#education">Education</a>
-        <a href="index.html#skills">Skills</a>
-        <a href="index.html#projects">Projects</a>
-        <a href="index.html#activities">Activities</a>
-        <a href="index.html#reflection">Reflection</a>
-        <a href="index.html#contact">Contact</a>
-      </nav>
+<body id="top" data-page="innomath">
+<a class="skip" href="#main">Skip to content</a>
+<header class="navbar">
+  <nav class="container nav-inner" aria-label="Main">
+    <a class="brand" href="index.html">Airiel Rafieq<span>.</span></a>
+    <ul class="nav-links" id="nav-links"><li><a href="index.html#about">About</a></li><li><a href="index.html#education">Education</a></li><li><a href="index.html#skills">Skills</a></li><li><a href="index.html#projects">Projects</a></li><li><a href="index.html#activities">Activities</a></li><li><a href="index.html#reflection">Reflection</a></li><li><a href="index.html#contact">Contact</a></li></ul>
+    <div class="nav-tools">
+      <label class="sr-only" for="theme-select">Colour theme</label>
+      <select id="theme-select" class="theme-select">
+        <option value="midnight">Midnight Cyan</option>
+        <option value="light">Editorial Light</option>
+        <option value="emerald">Emerald Data</option>
+        <option value="crimson">Classic Crimson</option>
+      </select>
+      <button class="hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
     </div>
-  </header>
+  </nav>
+</header>
 
-  <main>
+<main id="main" class="container project-page">
+  <p><a href="index.html#projects">← All projects</a></p>
+  <div id="project-page-body"><h1>IoT Smart Math Challenge</h1><noscript><p>Please enable JavaScript to view this case study.</p></noscript></div>
+</main>
+<footer class="footer">
+  <div class="container footer-inner">
+    <span>© 2026 Muhammad Airiel Rafieq bin Roslan</span>
+    <span class="mono">SCST1133 — Data Engineering Ecosystem</span>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>
 
-    <section class="case-hero">
-      <div class="wrap">
-        <a class="label back" href="index.html#projects">&larr; Back to projects</a>
-        <span class="label">Project 02 &middot; Education &amp; IoT</span>
-        <h1>IoT Smart Math <span>Challenge</span></h1>
-        <p class="lead">
-          An interactive mathematics learning project that combines an ESP32 quiz system with a web
-          application to make mathematics practice more engaging.
-        </p>
-        <div class="facts">
-          <div><span class="label">Event</span><strong>InnoMath 2025</strong></div>
-          <div><span class="label">Platform</span><strong>ESP32 &middot; Firebase &middot; Web</strong></div>
-          <div><span class="label">Role</span><strong>Developer</strong></div>
-        </div>
+<dialog id="project-modal" class="modal" aria-label="Project case study">
+  <div class="modal-box">
+    <button class="modal-close" type="button" data-close aria-label="Close">&times;</button>
+    <div class="modal-body" id="project-modal-body"></div>
+  </div>
+</dialog>
+
+<dialog id="activity-modal" class="modal" aria-labelledby="activity-modal-title">
+  <div class="modal-box">
+    <button class="modal-close" type="button" data-close aria-label="Close">&times;</button>
+    <div class="modal-body">
+      <p class="label" id="activity-modal-label"></p>
+      <h2 id="activity-modal-title"></h2>
+      <div class="tabs" role="tablist" aria-label="Activity documents">
+        <button type="button" role="tab" id="tab-report" data-tab="report" aria-controls="tab-panel">Report</button>
+        <button type="button" role="tab" id="tab-poster" data-tab="poster" aria-controls="tab-panel">Poster</button>
+        <button type="button" role="tab" id="tab-github" data-tab="github" aria-controls="tab-panel">GitHub Report</button>
       </div>
-    </section>
-
-    <section class="sec" id="overview">
-      <div class="wrap">
-        <div class="sec-title">
-          <span class="label">01 &mdash; Details</span>
-          <h2>Project Overview</h2>
-        </div>
-        <div class="reveal">
-          <div class="about">
-            <p>
-              The system uses an LCD to display mathematical questions and a 4&times;4 keypad for students to
-              submit their answers. A buzzer provides feedback, while a web application supports player
-              registration and leaderboard presentation.
-            </p>
-            <p style="font-size:1rem; color:var(--muted);">
-              Firebase and REST-based communication were explored to exchange information between the web
-              application and the ESP32 system, including player information and scores.
-            </p>
-          </div>
-          <div class="poster" style="margin-top:40px;">
-            <img src="images/IoT%20Smart%20Math%20Challenge%20Poster.png" alt="IoT Smart Math Challenge poster" loading="lazy">
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="sec" id="contributions">
-      <div class="wrap">
-        <div class="sec-title">
-          <span class="label">02 &mdash; Role</span>
-          <h2>My Contributions</h2>
-        </div>
-        <div class="reveal">
-          <div class="skills">
-            <div class="skill"><h3>Concept &amp; Design</h3><p>Developed the concept of an interactive IoT mathematics challenge.</p></div>
-            <div class="skill"><h3>Hardware Integration</h3><p>Programmed ESP32, I2C LCD, 4&times;4 matrix keypad, and buzzer feedback.</p></div>
-            <div class="skill"><h3>Web Development</h3><p>Built user registration, live quiz support, and real-time leaderboard pages.</p></div>
-            <div class="skill"><h3>Cloud &amp; Data</h3><p>Integrated Firebase real-time database and managed live score handling.</p></div>
-          </div>
-          <div class="about" style="margin-top:40px;">
-            <div class="goal">
-              <span class="label accent">Key Learning</span>
-              <p>Microcontroller programming, web development, database integration, data handling, and real-time hardware debugging.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="sec" id="media">
-      <div class="wrap">
-        <div class="sec-title">
-          <span class="label">03 &mdash; Showcase</span>
-          <h2>Poster &amp; Demo</h2>
-          <p class="sec-intro">Explore the poster, video demonstration, and web application.</p>
-        </div>
-        <div class="reveal">
-          <div class="links" style="max-width:100%; margin-top:0;">
-            <a href="images/Shin-chan%20group%20e-poster.pdf" target="_blank" rel="noopener noreferrer">
-              <span>View InnoMath 2025 E-Poster</span>
-              <span>PDF &nearr;</span>
-            </a>
-            <a href="https://drive.google.com/file/d/1Q7OXmVhhHLWHkp21j_22JaUSJQe2-PJ9/view?usp=share_link" target="_blank" rel="noopener noreferrer">
-              <span>Watch Video Demonstration</span>
-              <span>Google Drive &nearr;</span>
-            </a>
-            <a href="https://iotmathspeedchallenge.web.app" target="_blank" rel="noopener noreferrer">
-              <span>Try Live Web Application</span>
-              <span>Firebase Web App &nearr;</span>
-            </a>
-          </div>
-
-          <div class="nav-row">
-            <a class="btn line" href="iosafe.html">&larr; Previous: IoSafe</a>
-            <a class="btn solid" href="index.html#projects">All Projects &rarr;</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <footer>
-    <div class="wrap">
-      <span>&copy; 2026 Muhammad Airiel Rafieq bin Roslan</span>
-      <span>SCST1133 &mdash; Data Engineering Ecosystem</span>
-      <a href="#top">Back to top &uarr;</a>
+      <div id="tab-panel" role="tabpanel" tabindex="0"></div>
     </div>
-  </footer>
+  </div>
+</dialog>
 
+<dialog id="lightbox" class="lightbox" aria-label="Image viewer">
+  <div class="lb-top">
+    <span class="lb-counter" aria-live="polite"></span>
+    <div class="lb-tools">
+      <button type="button" data-lb="out" aria-label="Zoom out">&minus;</button>
+      <span class="lb-level"></span>
+      <button type="button" data-lb="in" aria-label="Zoom in">+</button>
+      <button type="button" data-lb="actual">100%</button>
+      <button type="button" data-lb="fit">Fit</button>
+      <a class="lb-open" target="_blank" rel="noopener">Open Original</a>
+      <button type="button" data-lb="close" aria-label="Close viewer">&times;</button>
+    </div>
+  </div>
+  <div class="lb-stage"><img class="lb-img" alt="" draggable="false"></div>
+  <button type="button" class="lb-nav lb-prev" data-lb="prev" aria-label="Previous image">&#8249;</button>
+  <button type="button" class="lb-nav lb-next" data-lb="next" aria-label="Next image">&#8250;</button>
+  <p class="lb-caption"></p>
+</dialog>
 </body>
 </html>

@@ -1,88 +1,479 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="midnight-cyan" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Muhammad Airiel Rafieq bin Roslan's Data Engineering portfolio featuring cloud, database, and system architecture projects.">
-  <meta name="theme-color" content="#0c0c0d">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Muhammad Airiel Rafieq bin Roslan's Data Engineering portfolio featuring cloud, database, and system architecture projects." />
+  <meta name="theme-color" content="#070b14" />
   <title>Airiel Rafieq | Data Engineering Portfolio</title>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Google Fonts: Plus Jakarta Sans, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Lucide Icons via CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    /* =========================================================================
+       CURATED MULTI-THEME SYSTEM (CSS VARIABLES)
+       ========================================================================= */
+    :root,
+    html[data-theme="midnight-cyan"] {
+      --bg: #070b14;
+      --bg-header: rgba(7, 11, 20, 0.86);
+      --surface: #0f172a;
+      --surface-alt: #131f38;
+      --border: #1e293b;
+      --text: #f1f5f9;
+      --text-soft: #cbd5e1;
+      --muted: #94a3b8;
+      --accent: #06b6d4;
+      --accent-hover: #0891b2;
+      --accent-soft: rgba(6, 182, 212, 0.14);
+      --accent-border: rgba(6, 182, 212, 0.35);
+      --accent-2: #6366f1;
+      --accent-2-soft: rgba(99, 102, 241, 0.14);
+      --btn-primary-bg: #06b6d4;
+      --btn-primary-text: #041016;
+      --dot-color: rgba(148, 163, 184, 0.16);
+      --glow-1: rgba(6, 182, 212, 0.16);
+      --glow-2: rgba(99, 102, 241, 0.14);
+      --overlay: rgba(4, 7, 15, 0.88);
+    }
+
+    html[data-theme="editorial-light"] {
+      --bg: #f8fafc;
+      --bg-header: rgba(248, 250, 252, 0.9);
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-soft: #334155;
+      --muted: #64748b;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: rgba(37, 99, 235, 0.1);
+      --accent-border: rgba(37, 99, 235, 0.3);
+      --accent-2: #0ea5e9;
+      --accent-2-soft: rgba(14, 165, 233, 0.1);
+      --btn-primary-bg: #2563eb;
+      --btn-primary-text: #ffffff;
+      --dot-color: rgba(15, 23, 42, 0.08);
+      --glow-1: rgba(37, 99, 235, 0.09);
+      --glow-2: rgba(14, 165, 233, 0.08);
+      --overlay: rgba(15, 23, 42, 0.82);
+    }
+
+    html[data-theme="emerald-data"] {
+      --bg: #060d0a;
+      --bg-header: rgba(6, 13, 10, 0.88);
+      --surface: #0d1914;
+      --surface-alt: #12241d;
+      --border: #1a2e25;
+      --text: #ecfdf5;
+      --text-soft: #cbd5e1;
+      --muted: #86a397;
+      --accent: #10b981;
+      --accent-hover: #059669;
+      --accent-soft: rgba(16, 185, 129, 0.14);
+      --accent-border: rgba(16, 185, 129, 0.35);
+      --accent-2: #14b8a6;
+      --accent-2-soft: rgba(20, 184, 166, 0.14);
+      --btn-primary-bg: #10b981;
+      --btn-primary-text: #04130d;
+      --dot-color: rgba(134, 163, 151, 0.14);
+      --glow-1: rgba(16, 185, 129, 0.15);
+      --glow-2: rgba(20, 184, 166, 0.12);
+      --overlay: rgba(4, 10, 8, 0.9);
+    }
+
+    html[data-theme="classic-crimson"] {
+      --bg: #0c0c0d;
+      --bg-header: rgba(12, 12, 13, 0.9);
+      --surface: #141416;
+      --surface-alt: #1b1b1f;
+      --border: #242427;
+      --text: #f4f4f5;
+      --text-soft: #d4d4da;
+      --muted: #8b8b93;
+      --accent: #e0314b;
+      --accent-hover: #c82840;
+      --accent-soft: rgba(224, 49, 75, 0.14);
+      --accent-border: rgba(224, 49, 75, 0.35);
+      --accent-2: #f43f5e;
+      --accent-2-soft: rgba(244, 63, 94, 0.12);
+      --btn-primary-bg: #f4f4f5;
+      --btn-primary-text: #0c0c0d;
+      --dot-color: rgba(139, 139, 147, 0.14);
+      --glow-1: rgba(224, 49, 75, 0.14);
+      --glow-2: rgba(244, 63, 94, 0.08);
+      --overlay: rgba(8, 8, 10, 0.9);
+    }
+
+    /* Base Styling */
+    html {
+      scroll-padding-top: 76px;
+      background-color: var(--bg);
+      color: var(--text);
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    }
+
+    ::selection {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    /* Theme Utility Classes */
+    .t-bg { background-color: var(--bg); }
+    .t-header { background-color: var(--bg-header); }
+    .t-surface { background-color: var(--surface); }
+    .t-surface-alt { background-color: var(--surface-alt); }
+    .t-border { border-color: var(--border); }
+    .t-text { color: var(--text); }
+    .t-text-soft { color: var(--text-soft); }
+    .t-muted { color: var(--muted); }
+    .t-accent { color: var(--accent); }
+    .t-accent-bg { background-color: var(--accent); }
+    .t-accent-soft { background-color: var(--accent-soft); }
+    .t-accent-border { border-color: var(--accent-border); }
+
+    .t-btn-primary {
+      background-color: var(--btn-primary-bg);
+      color: var(--btn-primary-text);
+    }
+    .t-btn-primary:hover {
+      background-color: var(--accent-hover);
+      color: #ffffff;
+    }
+
+    .t-btn-outline {
+      background-color: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .t-btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Hero Technical Dot Grid & Ambient Glow */
+    .hero-grid-bg {
+      background-image: radial-gradient(var(--dot-color) 1.25px, transparent 1.25px);
+      background-size: 26px 26px;
+    }
+    .hero-glow-1 { background: radial-gradient(circle, var(--glow-1) 0%, transparent 70%); }
+    .hero-glow-2 { background: radial-gradient(circle, var(--glow-2) 0%, transparent 70%); }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.in {
+      opacity: 1;
+      transform: none;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      html { scroll-behavior: auto; }
+    }
+
+    /* Zoomable Image Wrapper */
+    .zoomable-wrap {
+      position: relative;
+      cursor: zoom-in;
+      overflow: hidden;
+    }
+    .zoomable-wrap .zoom-badge {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: rgba(7, 11, 20, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #f8fafc;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      pointer-events: none;
+      backdrop-filter: blur(6px);
+    }
+    .zoomable-wrap:hover .zoom-badge,
+    .zoomable-wrap:focus-visible .zoom-badge {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Lightbox Stage */
+    .lightbox-stage {
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .cursor-grab { cursor: grab; }
+    .cursor-grabbing { cursor: grabbing; }
+  </style>
 </head>
-<body id="top">
+<body id="top" class="t-bg t-text leading-relaxed">
 
-  <header class="topbar">
-    <div class="wrap">
-      <a class="brand" href="#top">Airiel Rafieq<i>.</i></a>
-      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
-      <nav id="main-nav" aria-label="Main navigation">
-        <a href="#about">About</a>
-        <a href="#education">Education</a>
-        <a href="#skills">Skills</a>
-        <a href="#projects">Projects</a>
-        <a href="#activities">Activities</a>
-        <a href="#reflection">Reflection</a>
-        <a href="#contact">Contact</a>
+  <!-- ==================== STICKY TOP NAVIGATION ==================== -->
+  <header class="sticky top-0 z-40 w-full t-header backdrop-blur-md border-b t-border">
+    <div class="max-w-[1140px] mx-auto px-5 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <!-- Brand -->
+      <a href="#top" class="font-display font-bold text-[1.1rem] tracking-tight t-text hover:opacity-90 transition-opacity shrink-0">
+        Airiel Rafieq<span class="t-accent">.</span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav id="desktop-nav" aria-label="Main navigation" class="hidden lg:flex items-center gap-6">
+        <a href="#about" data-nav="about" class="nav-link text-[0.73rem] font-medium uppercase tracking-[0.13em] t-muted hover:t-text transition-colors">About</a>
+        <a href="#education" data-nav="education" class="nav-link text-[0.73rem] font-medium uppercase tracking-[0.13em] t-muted hover:t-text transition-colors">Education</a>
+        <a href="#skills" data-nav="skills" class="nav-link text-[0.73rem] font-medium uppercase tracking-[0.13em] t-muted hover:t-text transition-colors">Skills</a>
+        <a href="#projects" data-nav="projects" class="nav-link text-[0.73rem] font-medium uppercase tracking-[0.13em] t-muted hover:t-text transition-colors">Projects</a>
+        <a href="#activities" data-nav="activities" class="nav-link text-[0.73rem] font-medium uppercase tracking-[0.13em] t-muted hover:t-text transition-colors">Activities</a>
+        <a href="#reflection" data-nav="reflection" class="nav-link text-[0.73rem] font-medium uppercase tracking-[0.13em] t-muted hover:t-text transition-colors">Reflection</a>
+        <a href="#contact" data-nav="contact" class="nav-link text-[0.73rem] font-medium uppercase tracking-[0.13em] t-muted hover:t-text transition-colors">Contact</a>
       </nav>
-    </div>
-  </header>
 
-  <section class="hero">
-    <div class="wrap">
-      <div class="hero-grid">
-        <div>
-          <span class="label">Academic Portfolio &mdash; 2026</span>
-          <h1>Muhammad Airiel Rafieq <span>bin Roslan</span></h1>
-          <p class="role">Data Engineering Student &middot; Universiti Teknologi Malaysia</p>
-          <p class="lead">
-            I build scalable data-driven solutions, cloud infrastructure, and software applications.
-            Explore my projects below, each with its full report, media and prototype.
-          </p>
-          <div class="actions">
-            <a class="btn solid" href="#projects">View Projects</a>
-            <a class="btn line" href="files/resume.pdf" target="_blank" rel="noopener noreferrer">View Resume</a>
+      <!-- Right Controls: Theme Switcher + Mobile Menu -->
+      <div class="flex items-center gap-2.5">
+        <!-- Theme Switcher Dropdown -->
+        <div class="relative" id="theme-switcher-wrap">
+          <button
+            id="theme-menu-btn"
+            type="button"
+            aria-haspopup="true"
+            aria-expanded="false"
+            class="inline-flex items-center gap-2 px-3 py-2 rounded-lg t-surface border t-border hover:border-[var(--accent)] text-xs font-medium t-text transition-colors"
+            title="Switch portfolio theme"
+          >
+            <span id="active-theme-dot" class="w-2.5 h-2.5 rounded-full t-accent-bg"></span>
+            <span id="active-theme-label" class="hidden sm:inline">Midnight Cyan</span>
+            <i data-lucide="palette" class="w-3.5 h-3.5 sm:hidden t-accent"></i>
+            <i data-lucide="chevron-down" class="w-3.5 h-3.5 t-muted"></i>
+          </button>
+
+          <!-- Theme Dropdown Panel -->
+          <div
+            id="theme-dropdown"
+            class="hidden absolute right-0 mt-2 w-56 rounded-xl t-surface border t-border shadow-2xl p-1.5 z-50"
+            role="menu"
+          >
+            <div class="px-2.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] t-muted">Select Theme</div>
+            <button type="button" data-set-theme="midnight-cyan" class="theme-opt w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-xs font-medium t-text hover:bg-[var(--surface-alt)] transition-colors" role="menuitem">
+              <span class="flex items-center gap-2.5">
+                <span class="w-3 h-3 rounded-full bg-[#06b6d4] ring-2 ring-[#070b14]"></span>
+                <span>Midnight Cyan</span>
+              </span>
+              <i data-lucide="check" class="theme-check w-3.5 h-3.5 t-accent hidden"></i>
+            </button>
+            <button type="button" data-set-theme="editorial-light" class="theme-opt w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-xs font-medium t-text hover:bg-[var(--surface-alt)] transition-colors" role="menuitem">
+              <span class="flex items-center gap-2.5">
+                <span class="w-3 h-3 rounded-full bg-[#2563eb] ring-2 ring-[#f8fafc] border border-slate-300"></span>
+                <span>Editorial Light</span>
+              </span>
+              <i data-lucide="check" class="theme-check w-3.5 h-3.5 t-accent hidden"></i>
+            </button>
+            <button type="button" data-set-theme="emerald-data" class="theme-opt w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-xs font-medium t-text hover:bg-[var(--surface-alt)] transition-colors" role="menuitem">
+              <span class="flex items-center gap-2.5">
+                <span class="w-3 h-3 rounded-full bg-[#10b981] ring-2 ring-[#060d0a]"></span>
+                <span>Emerald Data</span>
+              </span>
+              <i data-lucide="check" class="theme-check w-3.5 h-3.5 t-accent hidden"></i>
+            </button>
+            <button type="button" data-set-theme="classic-crimson" class="theme-opt w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-xs font-medium t-text hover:bg-[var(--surface-alt)] transition-colors" role="menuitem">
+              <span class="flex items-center gap-2.5">
+                <span class="w-3 h-3 rounded-full bg-[#e0314b] ring-2 ring-[#0c0c0d]"></span>
+                <span>Classic Crimson</span>
+              </span>
+              <i data-lucide="check" class="theme-check w-3.5 h-3.5 t-accent hidden"></i>
+            </button>
           </div>
         </div>
-        <div class="portrait">
-          <img src="images/profile.jpg" alt="Portrait of Muhammad Airiel Rafieq">
+
+        <!-- Mobile Menu Button -->
+        <button
+          id="menu-btn"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+          class="lg:hidden px-3.5 py-2 rounded-lg t-surface border t-border hover:border-[var(--accent)] text-xs font-medium uppercase tracking-[0.12em] t-text transition-colors"
+        >
+          Menu
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <nav id="mobile-nav" aria-label="Mobile navigation" class="hidden lg:hidden t-bg border-b t-border px-5 pb-5">
+      <div class="flex flex-col">
+        <a href="#about" class="mobile-link py-3.5 border-b t-border text-xs font-medium uppercase tracking-[0.14em] t-muted hover:t-text">About</a>
+        <a href="#education" class="mobile-link py-3.5 border-b t-border text-xs font-medium uppercase tracking-[0.14em] t-muted hover:t-text">Education</a>
+        <a href="#skills" class="mobile-link py-3.5 border-b t-border text-xs font-medium uppercase tracking-[0.14em] t-muted hover:t-text">Skills</a>
+        <a href="#projects" class="mobile-link py-3.5 border-b t-border text-xs font-medium uppercase tracking-[0.14em] t-muted hover:t-text">Projects</a>
+        <a href="#activities" class="mobile-link py-3.5 border-b t-border text-xs font-medium uppercase tracking-[0.14em] t-muted hover:t-text">Activities</a>
+        <a href="#reflection" class="mobile-link py-3.5 border-b t-border text-xs font-medium uppercase tracking-[0.14em] t-muted hover:t-text">Reflection</a>
+        <a href="#contact" class="mobile-link py-3.5 text-xs font-medium uppercase tracking-[0.14em] t-muted hover:t-text">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section class="relative overflow-hidden hero-grid-bg pt-16 pb-16 md:pt-24 md:pb-24">
+    <!-- Subtle Ambient Glows -->
+    <div aria-hidden="true" class="pointer-events-none absolute -top-28 -left-24 w-[460px] h-[460px] rounded-full hero-glow-1 blur-2xl"></div>
+    <div aria-hidden="true" class="pointer-events-none absolute top-24 -right-24 w-[420px] h-[420px] rounded-full hero-glow-2 blur-2xl"></div>
+
+    <div class="relative max-w-[1140px] mx-auto px-5 sm:px-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+        <!-- Hero Text -->
+        <div class="lg:col-span-8">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full t-accent-soft border t-accent-border mb-5">
+            <span class="w-2 h-2 rounded-full t-accent-bg animate-pulse"></span>
+            <span class="font-mono text-[0.72rem] font-medium uppercase tracking-[0.14em] t-accent">Academic Portfolio &mdash; 2026</span>
+          </div>
+
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-[4.25rem] font-extrabold tracking-[-0.03em] leading-[1.08] t-text mb-4">
+            Muhammad Airiel Rafieq <span class="t-muted font-semibold">bin Roslan</span>
+          </h1>
+
+          <p class="font-mono text-xs sm:text-[0.82rem] uppercase tracking-[0.12em] t-accent mb-6">
+            Data Engineering Student &middot; Universiti Teknologi Malaysia
+          </p>
+
+          <p class="max-w-[560px] t-text-soft text-[1.03rem] leading-[1.75] mb-8">
+            I build scalable data-driven solutions, cloud infrastructure, and software applications.
+            Explore my projects and activities below&mdash;each with zoomable photos, full reports, posters, and GitHub repositories.
+          </p>
+
+          <div class="flex flex-wrap gap-3">
+            <a href="#projects" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl t-btn-primary text-xs font-semibold uppercase tracking-[0.13em] transition-all shadow-lg">
+              <span>View Projects</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </a>
+            <a href="#activities" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl t-btn-outline text-xs font-semibold uppercase tracking-[0.13em] transition-all">
+              <span>Explore Activities</span>
+            </a>
+            <a href="files/resume.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl t-btn-outline text-xs font-semibold uppercase tracking-[0.13em] transition-all">
+              <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+              <span>View Resume</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Hero Portrait (Zoomable) -->
+        <div class="lg:col-span-4 flex lg:justify-end">
+          <div
+            class="zoomable-wrap w-full max-w-[320px] rounded-2xl t-surface border t-border shadow-2xl p-2"
+            data-zoom-group="portrait"
+            data-zoom-caption="Muhammad Airiel Rafieq bin Roslan — Data Engineering Student at UTM"
+            tabindex="0"
+            role="button"
+            aria-label="Zoom portrait photo"
+          >
+            <div class="overflow-hidden rounded-xl t-surface-alt">
+              <img
+                src="images/profile.jpg"
+                alt="Portrait of Muhammad Airiel Rafieq"
+                data-fallback-label="images/profile.jpg"
+                class="w-full aspect-[4/5] object-cover transition-transform duration-500 hover:scale-[1.03]"
+              />
+            </div>
+            <span class="zoom-badge">
+              <i data-lucide="zoom-in" class="w-3.5 h-3.5 text-[#06b6d4]"></i>
+              Click to zoom
+            </span>
+          </div>
         </div>
       </div>
 
-      <div class="facts">
-        <div><span class="label">Studying</span><strong>Bachelor in Computer Science (Data Engineering) with Hons.</strong></div>
-        <div><span class="label">Focus</span><strong>Data Systems, Cloud &amp; Computer Architecture</strong></div>
-        <div><span class="label">Status</span><strong>Still studying</strong></div>
+      <!-- 3 Key Facts Bar -->
+      <div class="mt-16 md:mt-20 grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="p-5 rounded-xl t-surface border t-border">
+          <span class="block font-mono text-[0.68rem] font-medium uppercase tracking-[0.15em] t-muted mb-1.5">Studying</span>
+          <strong class="block font-semibold text-[0.95rem] t-text">Bachelor in Computer Science (Data Engineering) with Hons.</strong>
+        </div>
+        <div class="p-5 rounded-xl t-surface border t-border">
+          <span class="block font-mono text-[0.68rem] font-medium uppercase tracking-[0.15em] t-muted mb-1.5">Focus</span>
+          <strong class="block font-semibold text-[0.95rem] t-text">Data Systems, Cloud &amp; Computer Architecture</strong>
+        </div>
+        <div class="p-5 rounded-xl t-surface border t-border">
+          <span class="block font-mono text-[0.68rem] font-medium uppercase tracking-[0.15em] t-muted mb-1.5">Status</span>
+          <strong class="flex items-center gap-2 font-semibold text-[0.95rem] t-text">
+            <span class="w-2 h-2 rounded-full t-accent-bg"></span>
+            Still studying
+          </strong>
+        </div>
       </div>
     </div>
   </section>
 
   <main>
 
-    <!-- ABOUT -->
-    <section class="sec" id="about">
-      <div class="wrap">
-        <div class="sec-title">
-          <span class="label">01 &mdash; Introduction</span>
-          <h2>About</h2>
+    <!-- ==================== 01 ABOUT ==================== -->
+    <section id="about" class="py-20 md:py-24 border-t t-border">
+      <div class="max-w-[1140px] mx-auto px-5 sm:px-6">
+        <div class="mb-10">
+          <span class="block font-mono text-[0.72rem] font-medium uppercase tracking-[0.16em] t-accent mb-2.5">01 &mdash; Introduction</span>
+          <h2 class="font-display text-3xl md:text-4xl font-bold tracking-[-0.02em]">About</h2>
         </div>
-        <div class="about reveal">
-          <p>
+
+        <div class="max-w-[780px] space-y-5 reveal">
+          <p class="text-[1.08rem] t-text-soft leading-[1.8]">
             Hi, I'm Airiel, a Data Engineering student at Universiti Teknologi Malaysia (UTM).
             My core focus areas are data engineering, cloud computing, programming, and computer system organization.
           </p>
-          <p>
+          <p class="text-[1.08rem] t-text-soft leading-[1.8]">
             I enjoy building robust systems that handle, process, and optimize data at scale.
             While my foundational experience during matriculation involved IoT hardware and microcontrollers,
             I have transitioned toward software architecture, database design, cloud workflows, and low-level computer systems.
           </p>
-          <div class="goal">
-            <span class="label">My Goal</span>
-            <p>
+          <div class="mt-8 p-6 rounded-2xl t-surface border t-border border-l-4" style="border-left-color: var(--accent);">
+            <span class="block font-mono text-[0.7rem] font-semibold uppercase tracking-[0.16em] t-accent mb-2">My Goal</span>
+            <p class="text-[0.98rem] t-muted leading-relaxed">
               Strengthen my skills in Python, SQL/NoSQL databases, cloud computing environments, and automated data pipelines
               while building practical, production-ready systems.
             </p>
@@ -91,193 +482,1455 @@
       </div>
     </section>
 
-    <!-- EDUCATION -->
-    <section class="sec" id="education">
-      <div class="wrap">
-        <div class="sec-title">
-          <span class="label">02 &mdash; Background</span>
-          <h2>Education</h2>
-          <p class="sec-intro">My academic path and qualifications leading to specialized studies in Data Engineering.</p>
+    <!-- ==================== 02 EDUCATION ==================== -->
+    <section id="education" class="py-20 md:py-24 border-t t-border">
+      <div class="max-w-[1140px] mx-auto px-5 sm:px-6">
+        <div class="mb-12">
+          <span class="block font-mono text-[0.72rem] font-medium uppercase tracking-[0.16em] t-accent mb-2.5">02 &mdash; Background</span>
+          <h2 class="font-display text-3xl md:text-4xl font-bold tracking-[-0.02em]">Education</h2>
+          <p class="t-muted max-w-[620px] mt-3">My academic path and qualifications leading to specialized studies in Data Engineering. Click any campus photo to zoom.</p>
         </div>
-        <div class="rows reveal">
 
-          <article class="edu">
-            <span class="when">Present</span>
+        <div class="space-y-4 reveal">
+          <!-- UTM -->
+          <article class="grid grid-cols-1 md:grid-cols-[130px_1fr_180px] gap-5 md:gap-8 p-6 rounded-2xl t-surface border t-border items-center">
+            <span class="font-mono text-xs font-medium t-accent">Present</span>
             <div>
-              <span class="label">Undergraduate</span>
-              <h3>Bachelor of Computer Science (Data Engineering)</h3>
-              <p class="where">Universiti Teknologi Malaysia (UTM)</p>
-              <p class="d">Focusing on database engineering, cloud computing, computer system organization, software engineering, and data pipelines.</p>
+              <span class="inline-block px-2.5 py-0.5 rounded-md t-accent-soft t-accent text-[11px] font-semibold uppercase tracking-wider mb-2">Undergraduate</span>
+              <h3 class="font-display text-xl font-bold t-text mb-1">Bachelor of Computer Science (Data Engineering)</h3>
+              <p class="text-sm font-medium t-text-soft mb-2">Universiti Teknologi Malaysia (UTM)</p>
+              <p class="text-sm t-muted max-w-[540px]">Focusing on database engineering, cloud computing, computer system organization, software engineering, and data pipelines.</p>
             </div>
-            <img src="images/utm.jpeg" alt="Universiti Teknologi Malaysia campus" loading="lazy">
+            <div
+              class="zoomable-wrap rounded-xl t-surface-alt border t-border w-full md:w-[180px] h-[150px] md:h-[108px]"
+              data-zoom-group="education"
+              data-zoom-caption="Universiti Teknologi Malaysia (UTM) — Bachelor of Computer Science (Data Engineering)"
+              tabindex="0"
+              role="button"
+              aria-label="Zoom UTM campus photo"
+            >
+              <img src="images/utm.jpeg" alt="Universiti Teknologi Malaysia campus" data-fallback-label="images/utm.jpeg" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" />
+              <span class="zoom-badge"><i data-lucide="zoom-in" class="w-3 h-3"></i> Zoom</span>
+            </div>
           </article>
 
-          <article class="edu">
-            <span class="when">2025 &ndash; 2026</span>
+          <!-- KMJ -->
+          <article class="grid grid-cols-1 md:grid-cols-[130px_1fr_180px] gap-5 md:gap-8 p-6 rounded-2xl t-surface border t-border items-center">
+            <span class="font-mono text-xs font-medium t-muted">2025 &ndash; 2026</span>
             <div>
-              <span class="label">Pre-University</span>
-              <h3>Matriculation Program</h3>
-              <p class="where">Kolej Matrikulasi Johor (KMJ)</p>
-              <p class="d">Completed Computer Science stream, gaining early hands-on experience in IoT projects, basic programming, and fundamental mathematics.</p>
+              <span class="inline-block px-2.5 py-0.5 rounded-md t-surface-alt t-muted border t-border text-[11px] font-semibold uppercase tracking-wider mb-2">Pre-University</span>
+              <h3 class="font-display text-xl font-bold t-text mb-1">Matriculation Program</h3>
+              <p class="text-sm font-medium t-text-soft mb-2">Kolej Matrikulasi Johor (KMJ)</p>
+              <p class="text-sm t-muted max-w-[540px]">Completed Computer Science stream, gaining early hands-on experience in IoT projects, basic programming, and fundamental mathematics.</p>
             </div>
-            <img src="images/kmj.jpeg" alt="Matriculation College campus" loading="lazy">
+            <div
+              class="zoomable-wrap rounded-xl t-surface-alt border t-border w-full md:w-[180px] h-[150px] md:h-[108px]"
+              data-zoom-group="education"
+              data-zoom-caption="Kolej Matrikulasi Johor (KMJ) — Matriculation Program (Computer Science Stream)"
+              tabindex="0"
+              role="button"
+              aria-label="Zoom KMJ campus photo"
+            >
+              <img src="images/kmj.jpeg" alt="Matriculation College campus" data-fallback-label="images/kmj.jpeg" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" />
+              <span class="zoom-badge"><i data-lucide="zoom-in" class="w-3 h-3"></i> Zoom</span>
+            </div>
           </article>
 
-          <article class="edu">
-            <span class="when">2020 &ndash; 2026</span>
+          <!-- SMK Seksyen 19 -->
+          <article class="grid grid-cols-1 md:grid-cols-[130px_1fr_180px] gap-5 md:gap-8 p-6 rounded-2xl t-surface border t-border items-center">
+            <span class="font-mono text-xs font-medium t-muted">2020 &ndash; 2026</span>
             <div>
-              <span class="label">Secondary Education</span>
-              <h3>Sijil Pelajaran Malaysia (SPM)</h3>
-              <p class="where">Sekolah Menengah Kebangsaan Seksyen 19</p>
-              <p class="d">Graduated with a focus on Pure Science subjects and foundational STEM education.</p>
+              <span class="inline-block px-2.5 py-0.5 rounded-md t-surface-alt t-muted border t-border text-[11px] font-semibold uppercase tracking-wider mb-2">Secondary Education</span>
+              <h3 class="font-display text-xl font-bold t-text mb-1">Sijil Pelajaran Malaysia (SPM)</h3>
+              <p class="text-sm font-medium t-text-soft mb-2">Sekolah Menengah Kebangsaan Seksyen 19</p>
+              <p class="text-sm t-muted max-w-[540px]">Graduated with a focus on Pure Science subjects and foundational STEM education.</p>
             </div>
-            <img src="images/smks19.png" alt="High School campus" loading="lazy">
+            <div
+              class="zoomable-wrap rounded-xl t-surface-alt border t-border w-full md:w-[180px] h-[150px] md:h-[108px]"
+              data-zoom-group="education"
+              data-zoom-caption="Sekolah Menengah Kebangsaan Seksyen 19 — Secondary Education (SPM)"
+              tabindex="0"
+              role="button"
+              aria-label="Zoom SMK Seksyen 19 campus photo"
+            >
+              <img src="images/smks19.png" alt="High School campus" data-fallback-label="images/smks19.png" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" />
+              <span class="zoom-badge"><i data-lucide="zoom-in" class="w-3 h-3"></i> Zoom</span>
+            </div>
           </article>
-
         </div>
       </div>
     </section>
 
-    <!-- SKILLS -->
-    <section class="sec" id="skills">
-      <div class="wrap">
-        <div class="sec-title">
-          <span class="label">03 &mdash; What I Do</span>
-          <h2>Technical Skills</h2>
-          <p class="sec-intro">I'm continuously developing these through coursework, independent learning and practical projects.</p>
+    <!-- ==================== 03 TECHNICAL SKILLS ==================== -->
+    <section id="skills" class="py-20 md:py-24 border-t t-border">
+      <div class="max-w-[1140px] mx-auto px-5 sm:px-6">
+        <div class="mb-12">
+          <span class="block font-mono text-[0.72rem] font-medium uppercase tracking-[0.16em] t-accent mb-2.5">03 &mdash; What I Do</span>
+          <h2 class="font-display text-3xl md:text-4xl font-bold tracking-[-0.02em]">Technical Skills</h2>
+          <p class="t-muted max-w-[620px] mt-3">I'm continuously developing these through coursework, independent learning and practical projects.</p>
         </div>
-        <div class="skills reveal">
-          <div class="skill"><h3>Data Engineering</h3><p>SQL, NoSQL, data modeling, Firebase, data pipelines &amp; ETL basics</p></div>
-          <div class="skill"><h3>Cloud Computing</h3><p>Cloud deployment concepts, distributed systems, and backend platforms</p></div>
-          <div class="skill"><h3>Programming</h3><p>Python, Java, C/C++, JavaScript, HTML &amp; CSS</p></div>
-          <div class="skill"><h3>Computer System Organization</h3><p>System architecture, memory management, operating systems, &amp; low-level fundamentals</p></div>
-          <div class="skill"><h3>Tools &amp; Platforms</h3><p>GitHub, Linux, Figma, VS Code, and cloud consoles</p></div>
-          <div class="skill"><h3>Professional Skills</h3><p>Problem-solving, system analysis, teamwork, and technical communication</p></div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 reveal">
+          <!-- Skill 1 -->
+          <div class="p-6 rounded-2xl t-surface border t-border hover:border-[var(--accent)] transition-colors">
+            <div class="w-10 h-10 rounded-xl t-accent-soft t-accent flex items-center justify-center mb-4">
+              <i data-lucide="database" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display text-lg font-bold t-text mb-2">Data Engineering</h3>
+            <p class="text-sm t-muted leading-relaxed">SQL, NoSQL, data modeling, Firebase, data pipelines &amp; ETL basics</p>
+          </div>
+          <!-- Skill 2 -->
+          <div class="p-6 rounded-2xl t-surface border t-border hover:border-[var(--accent)] transition-colors">
+            <div class="w-10 h-10 rounded-xl t-accent-soft t-accent flex items-center justify-center mb-4">
+              <i data-lucide="cloud" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display text-lg font-bold t-text mb-2">Cloud Computing</h3>
+            <p class="text-sm t-muted leading-relaxed">Cloud deployment concepts, distributed systems, and backend platforms</p>
+          </div>
+          <!-- Skill 3 -->
+          <div class="p-6 rounded-2xl t-surface border t-border hover:border-[var(--accent)] transition-colors">
+            <div class="w-10 h-10 rounded-xl t-accent-soft t-accent flex items-center justify-center mb-4">
+              <i data-lucide="code-2" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display text-lg font-bold t-text mb-2">Programming</h3>
+            <p class="text-sm t-muted leading-relaxed">Python, Java, C/C++, JavaScript, HTML &amp; CSS</p>
+          </div>
+          <!-- Skill 4 -->
+          <div class="p-6 rounded-2xl t-surface border t-border hover:border-[var(--accent)] transition-colors">
+            <div class="w-10 h-10 rounded-xl t-accent-soft t-accent flex items-center justify-center mb-4">
+              <i data-lucide="cpu" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display text-lg font-bold t-text mb-2">Computer System Organization</h3>
+            <p class="text-sm t-muted leading-relaxed">System architecture, memory management, operating systems, &amp; low-level fundamentals</p>
+          </div>
+          <!-- Skill 5 -->
+          <div class="p-6 rounded-2xl t-surface border t-border hover:border-[var(--accent)] transition-colors">
+            <div class="w-10 h-10 rounded-xl t-accent-soft t-accent flex items-center justify-center mb-4">
+              <i data-lucide="terminal" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display text-lg font-bold t-text mb-2">Tools &amp; Platforms</h3>
+            <p class="text-sm t-muted leading-relaxed">GitHub, Linux, Figma, VS Code, and cloud consoles</p>
+          </div>
+          <!-- Skill 6 -->
+          <div class="p-6 rounded-2xl t-surface border t-border hover:border-[var(--accent)] transition-colors">
+            <div class="w-10 h-10 rounded-xl t-accent-soft t-accent flex items-center justify-center mb-4">
+              <i data-lucide="users" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display text-lg font-bold t-text mb-2">Professional Skills</h3>
+            <p class="text-sm t-muted leading-relaxed">Problem-solving, system analysis, teamwork, and technical communication</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- PROJECTS -->
-    <section class="sec" id="projects">
-      <div class="wrap">
-        <div class="sec-title">
-          <span class="label">04 &mdash; Showcase</span>
-          <h2>Featured Projects</h2>
-          <p class="sec-intro">Each project has its own case-study page with the full documentation.</p>
+    <!-- ==================== 04 FEATURED PROJECTS ==================== -->
+    <section id="projects" class="py-20 md:py-24 border-t t-border">
+      <div class="max-w-[1140px] mx-auto px-5 sm:px-6">
+        <div class="mb-12">
+          <span class="block font-mono text-[0.72rem] font-medium uppercase tracking-[0.16em] t-accent mb-2.5">04 &mdash; Showcase</span>
+          <h2 class="font-display text-3xl md:text-4xl font-bold tracking-[-0.02em]">Featured Projects</h2>
+          <p class="t-muted max-w-[640px] mt-3">
+            Click any poster to zoom, or open the interactive Case Study modal to inspect the overview, hardware photos, PDF report, and live links.
+          </p>
         </div>
-        <div class="projects reveal">
 
-          <a class="project" href="iosafe.html">
-            <div class="thumb">
-              <img src="images/posteriosafe.png" alt="IoSafe poster" loading="lazy">
-            </div>
-            <span class="label">01 &mdash; Foundational IoT Project (Matriculation)</span>
-            <h3>IoSafe &mdash; Student Safety IoT System</h3>
-            <p>An ESP32-based SOS and fall-detection concept developed during matriculation that integrates hardware alerts with database notifications.</p>
-            <span class="more">View Case Study &rarr;</span>
-          </a>
-
-          <a class="project" href="innomath.html">
-            <div class="thumb">
-              <img src="images/IoT%20Smart%20Math%20Challenge%20Poster.png" alt="IoT Smart Math Challenge poster" loading="lazy">
-            </div>
-            <span class="label">02 &mdash; Foundational IoT &amp; Web</span>
-            <h3>IoT Smart Math Challenge</h3>
-            <p>An interactive quiz system using microcontroller integration paired with a live web leaderboard to make mathematics practice more engaging.</p>
-            <span class="more">View Case Study &rarr;</span>
-          </a>
-
-        </div>
+        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-7 reveal"></div>
       </div>
     </section>
 
-    <!-- ACTIVITIES -->
-    <section class="sec" id="activities">
-      <div class="wrap">
-        <div class="sec-title">
-          <span class="label">05 &mdash; Beyond the Classroom</span>
-          <h2>Activities &amp; Events</h2>
-          <p class="sec-intro">Talks, competitions and workshops that have broadened my industry exposure.</p>
-        </div>
-
-        <article class="activity reveal">
-          <img src="https://drshahizan.github.io/scst1133/announcements/assets/images/industry-talk.webp" alt="Industrial talk session with Dr Zahari Othman" loading="lazy">
+    <!-- ==================== 05 ACTIVITIES & EVENTS ==================== -->
+    <section id="activities" class="py-20 md:py-24 border-t t-border">
+      <div class="max-w-[1140px] mx-auto px-5 sm:px-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div>
-            <span class="label">Industrial Talk</span>
-            <h3>Industrial Talk: Creative Thinking</h3>
-            <p class="meta">3 NOV 2026 &nbsp;/&nbsp; Dr. Zahari Othman, Director of CenT-TI &nbsp;/&nbsp; BK1, Block N28, UTM</p>
-            <p>An interactive session exploring Higher-Order Thinking Skills (HOTS), structured problem-solving frameworks, and metacognition, focusing on how innovative mindsets drive modern system architecture and data engineering solutions.</p>
-            <h4>What I learned</h4>
-            <ul>
-              <li><strong>Structured Problem-Solving &amp; Thinking Modes:</strong> Combining Pólya’s 3-step strategy (Understand, Solve, Look Back) with critical, computational, and creative thinking to tackle complex technical challenges systematically.</li>
-              <li><strong>Metacognitive Learning:</strong> Moving from passive learning to becoming a <em>strategic and reflective learner</em>—actively monitoring, evaluating, and adapting problem-solving strategies in real time.</li>
-              <li><strong>Application to Cloud &amp; Data Engineering:</strong> Applying creative thinking and root-cause analysis to design scalable cloud data pipelines, optimize resource allocation, and architect resilient systems from scratch.</li>
-            </ul>
+            <span class="block font-mono text-[0.72rem] font-medium uppercase tracking-[0.16em] t-accent mb-2.5">05 &mdash; Beyond the Classroom</span>
+            <h2 class="font-display text-3xl md:text-4xl font-bold tracking-[-0.02em]">Activities &amp; Events</h2>
+            <p class="t-muted max-w-[600px] mt-3">
+              Talks, workshops, and SCST1133 activities. Use the buttons on any card to open its <strong class="t-text font-semibold">Report</strong>, zoomable <strong class="t-text font-semibold">Poster</strong>, or <strong class="t-text font-semibold">GitHub Report</strong>.
+            </p>
           </div>
-        </article>
+
+          <!-- Category Filters -->
+          <div id="activity-filters" class="flex flex-wrap gap-2">
+            <button type="button" data-category="All" class="act-filter-btn px-4 py-2 rounded-lg text-xs font-semibold uppercase tracking-[0.1em] t-btn-primary transition-colors">All</button>
+            <button type="button" data-category="Industrial Talk" class="act-filter-btn px-4 py-2 rounded-lg text-xs font-semibold uppercase tracking-[0.1em] t-btn-outline transition-colors">Industrial Talk</button>
+            <button type="button" data-category="Workshop" class="act-filter-btn px-4 py-2 rounded-lg text-xs font-semibold uppercase tracking-[0.1em] t-btn-outline transition-colors">Workshop</button>
+            <button type="button" data-category="Competition" class="act-filter-btn px-4 py-2 rounded-lg text-xs font-semibold uppercase tracking-[0.1em] t-btn-outline transition-colors">Competition</button>
+          </div>
+        </div>
+
+        <div id="activities-list" class="space-y-6 reveal"></div>
       </div>
     </section>
 
-    <!-- REFLECTION -->
-    <section class="sec" id="reflection">
-      <div class="wrap">
-        <div class="sec-title">
-          <span class="label">06 &mdash; Learning Journey</span>
-          <h2>Course Reflection</h2>
+    <!-- ==================== 06 COURSE REFLECTION ==================== -->
+    <section id="reflection" class="py-20 md:py-24 border-t t-border">
+      <div class="max-w-[1140px] mx-auto px-5 sm:px-6">
+        <div class="mb-12">
+          <span class="block font-mono text-[0.72rem] font-medium uppercase tracking-[0.16em] t-accent mb-2.5">06 &mdash; Learning Journey</span>
+          <h2 class="font-display text-3xl md:text-4xl font-bold tracking-[-0.02em]">Course Reflection</h2>
         </div>
-        <div class="cols reveal">
-          <div class="col">
-            <span class="label">i.</span>
-            <h3>What I learned</h3>
-            <p>Developing technology involves more than writing code. It requires understanding computer system structures, designing efficient database schemas, leveraging cloud infrastructure, and optimizing data flow.</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal">
+          <div class="p-6 rounded-2xl t-surface border t-border">
+            <span class="block font-mono text-xs font-bold uppercase tracking-[0.16em] t-accent mb-3">i.</span>
+            <h3 class="font-display text-lg font-bold t-text mb-3">What I learned</h3>
+            <p class="text-sm t-muted leading-relaxed">
+              Developing technology involves more than writing code. It requires understanding computer system structures, designing efficient database schemas, leveraging cloud infrastructure, and optimizing data flow.
+            </p>
           </div>
-          <div class="col">
-            <span class="label">ii.</span>
-            <h3>How I grew</h3>
-            <p>Transitioning from hardware-centric IoT projects during matriculation to core Data Engineering at UTM helped me grasp system architecture, database optimization, and scalable software design.</p>
+          <div class="p-6 rounded-2xl t-surface border t-border">
+            <span class="block font-mono text-xs font-bold uppercase tracking-[0.16em] t-accent mb-3">ii.</span>
+            <h3 class="font-display text-lg font-bold t-text mb-3">How I grew</h3>
+            <p class="text-sm t-muted leading-relaxed">
+              Transitioning from hardware-centric IoT projects during matriculation to core Data Engineering at UTM helped me grasp system architecture, database optimization, and scalable software design.
+            </p>
           </div>
-          <div class="col">
-            <span class="label">iii.</span>
-            <h3>What's next</h3>
-            <p>I aim to deepen my skills in Python, distributed cloud systems, data pipelines, and low-level computer system organization while completing real-world technical projects.</p>
+          <div class="p-6 rounded-2xl t-surface border t-border">
+            <span class="block font-mono text-xs font-bold uppercase tracking-[0.16em] t-accent mb-3">iii.</span>
+            <h3 class="font-display text-lg font-bold t-text mb-3">What's next</h3>
+            <p class="text-sm t-muted leading-relaxed">
+              I aim to deepen my skills in Python, distributed cloud systems, data pipelines, and low-level computer system organization while completing real-world technical projects.
+            </p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- CONTACT -->
-    <section class="sec contact" id="contact">
-      <div class="wrap">
-        <div class="sec-title">
-          <span class="label">07 &mdash; Let's Connect</span>
-          <h2>Contact</h2>
+    <!-- ==================== 07 CONTACT ==================== -->
+    <section id="contact" class="py-20 md:py-24 border-t t-border">
+      <div class="max-w-[1140px] mx-auto px-5 sm:px-6">
+        <div class="mb-8">
+          <span class="block font-mono text-[0.72rem] font-medium uppercase tracking-[0.16em] t-accent mb-2.5">07 &mdash; Let's Connect</span>
+          <h2 class="font-display text-3xl md:text-4xl font-bold tracking-[-0.02em]">Contact</h2>
         </div>
+
         <div class="reveal">
-          <h2 class="big">Let's build something <span>together.</span></h2>
-          <p class="sec-intro">I'm open to internships, collaborations, and data engineering projects. Reach out via email or any social platform below.</p>
+          <h3 class="font-display text-3xl sm:text-5xl font-extrabold tracking-[-0.025em] max-w-[740px] mb-4">
+            Let's build something <span class="t-accent">together.</span>
+          </h3>
+          <p class="t-muted max-w-[600px]">
+            I'm open to internships, collaborations, and data engineering projects. Reach out via email or any social platform below.
+          </p>
 
-          <div class="links">
-            <a href="mailto:muhammadairielrafieq@graduate.utm.my"><span>Email</span><span>muhammadairielrafieq@graduate.utm.my</span></a>
-            <a href="https://github.com/airielrafieq" target="_blank" rel="noopener noreferrer"><span>GitHub</span><span>@airielrafieq &nearr;</span></a>
-            <a href="https://www.linkedin.com/in/airielrafieqroslan" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><span>airielrafieqroslan &nearr;</span></a>
-            <a href="https://www.instagram.com/airlrfieq" target="_blank" rel="noopener noreferrer"><span>Instagram</span><span>@airlrfieq &nearr;</span></a>
-            <a href="https://www.tiktok.com/@airielrfieqq" target="_blank" rel="noopener noreferrer"><span>TikTok</span><span>@airielrfieqq &nearr;</span></a>
+          <div class="border-t t-border max-w-[700px] my-9">
+            <a href="mailto:muhammadairielrafieq@graduate.utm.my" class="flex items-center justify-between gap-4 py-4 border-b t-border hover:text-[var(--accent)] hover:pl-2 transition-all">
+              <span class="font-medium">Email</span>
+              <span class="t-muted text-sm text-right break-all font-mono">muhammadairielrafieq@graduate.utm.my</span>
+            </a>
+            <a href="https://github.com/airielrafieq" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-4 py-4 border-b t-border hover:text-[var(--accent)] hover:pl-2 transition-all">
+              <span class="font-medium">GitHub</span>
+              <span class="t-muted text-sm font-mono">@airielrafieq &nearr;</span>
+            </a>
+            <a href="https://www.linkedin.com/in/airielrafieqroslan" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-4 py-4 border-b t-border hover:text-[var(--accent)] hover:pl-2 transition-all">
+              <span class="font-medium">LinkedIn</span>
+              <span class="t-muted text-sm font-mono">airielrafieqroslan &nearr;</span>
+            </a>
           </div>
 
-          <a class="btn solid" href="mailto:muhammadairielrafieq@graduate.utm.my">Email Me</a>
+          <div class="flex flex-wrap gap-3">
+            <a href="mailto:muhammadairielrafieq@graduate.utm.my" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl t-btn-primary text-xs font-semibold uppercase tracking-[0.13em] transition-colors">
+              <i data-lucide="mail" class="w-3.5 h-3.5"></i>
+              <span>Email Me</span>
+            </a>
+            <button id="copy-email-btn" type="button" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl t-btn-outline text-xs font-semibold uppercase tracking-[0.13em] transition-colors">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              <span>Copy Email</span>
+            </button>
+          </div>
         </div>
       </div>
     </section>
 
   </main>
 
-  <footer>
-    <div class="wrap">
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="py-8 border-t t-border">
+    <div class="max-w-[1140px] mx-auto px-5 sm:px-6 flex flex-wrap items-center justify-between gap-4 text-xs t-muted font-mono">
       <span>&copy; 2026 Muhammad Airiel Rafieq bin Roslan</span>
       <span>SCST1133 &mdash; Data Engineering Ecosystem</span>
-      <a href="#top">Back to top &uarr;</a>
+      <a href="#top" class="hover:text-[var(--accent)] transition-colors">Back to top &uarr;</a>
     </div>
   </footer>
 
+  <!-- ==================== ACTIVITY VIEWER MODAL ==================== -->
+  <div id="activity-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 backdrop-blur-sm" style="background: var(--overlay);" role="dialog" aria-modal="true" aria-labelledby="act-modal-title">
+    <div class="w-full max-w-4xl max-h-[90vh] flex flex-col rounded-2xl t-surface border t-border shadow-2xl overflow-hidden">
+      <!-- Header -->
+      <div class="flex items-start justify-between gap-4 p-5 sm:p-6 border-b t-border">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-1.5">
+            <span id="act-modal-category" class="px-2.5 py-0.5 rounded-md text-[11px] font-semibold uppercase tracking-wider t-accent-soft t-accent border t-accent-border"></span>
+            <span id="act-modal-meta" class="text-xs t-muted font-mono"></span>
+          </div>
+          <h3 id="act-modal-title" class="font-display text-xl sm:text-2xl font-bold t-text"></h3>
+        </div>
+        <button id="close-activity-modal" type="button" aria-label="Close activity modal" class="p-2 rounded-lg t-muted hover:t-text hover:bg-[var(--surface-alt)] transition-colors">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Tabs -->
+      <div class="flex items-center gap-1 px-5 sm:px-6 pt-2 border-b t-border t-surface-alt overflow-x-auto">
+        <button type="button" data-act-tab="report" class="act-tab-btn flex items-center gap-2 px-4 py-3 text-xs sm:text-sm font-medium border-b-2 transition-colors whitespace-nowrap">
+          <i data-lucide="file-text" class="w-4 h-4"></i>
+          <span>Report</span>
+        </button>
+        <button type="button" data-act-tab="poster" class="act-tab-btn flex items-center gap-2 px-4 py-3 text-xs sm:text-sm font-medium border-b-2 transition-colors whitespace-nowrap">
+          <i data-lucide="image" class="w-4 h-4"></i>
+          <span>Poster</span>
+        </button>
+        <button type="button" data-act-tab="github" class="act-tab-btn flex items-center gap-2 px-4 py-3 text-xs sm:text-sm font-medium border-b-2 transition-colors whitespace-nowrap">
+          <i data-lucide="github" class="w-4 h-4"></i>
+          <span>GitHub Report</span>
+        </button>
+      </div>
+
+      <!-- Body -->
+      <div id="act-modal-body" class="p-5 sm:p-6 overflow-y-auto flex-1 space-y-6"></div>
+    </div>
+  </div>
+
+  <!-- ==================== PROJECT CASE STUDY MODAL ==================== -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 backdrop-blur-sm" style="background: var(--overlay);" role="dialog" aria-modal="true" aria-labelledby="proj-modal-title">
+    <div class="w-full max-w-4xl max-h-[90vh] flex flex-col rounded-2xl t-surface border t-border shadow-2xl overflow-hidden">
+      <!-- Header -->
+      <div class="flex items-start justify-between gap-4 p-5 sm:p-6 border-b t-border">
+        <div>
+          <span id="proj-modal-label" class="block font-mono text-[11px] font-semibold uppercase tracking-[0.14em] t-accent mb-1"></span>
+          <h3 id="proj-modal-title" class="font-display text-xl sm:text-2xl font-bold t-text"></h3>
+        </div>
+        <button id="close-project-modal" type="button" aria-label="Close project modal" class="p-2 rounded-lg t-muted hover:t-text hover:bg-[var(--surface-alt)] transition-colors">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Tabs -->
+      <div class="flex items-center gap-1 px-5 sm:px-6 pt-2 border-b t-border t-surface-alt overflow-x-auto">
+        <button type="button" data-proj-tab="overview" class="proj-tab-btn flex items-center gap-2 px-4 py-3 text-xs sm:text-sm font-medium border-b-2 transition-colors whitespace-nowrap">
+          <i data-lucide="layers" class="w-4 h-4"></i>
+          <span>Overview</span>
+        </button>
+        <button type="button" data-proj-tab="media" class="proj-tab-btn flex items-center gap-2 px-4 py-3 text-xs sm:text-sm font-medium border-b-2 transition-colors whitespace-nowrap">
+          <i data-lucide="images" class="w-4 h-4"></i>
+          <span>Photos &amp; Poster</span>
+        </button>
+        <button type="button" data-proj-tab="links" class="proj-tab-btn flex items-center gap-2 px-4 py-3 text-xs sm:text-sm font-medium border-b-2 transition-colors whitespace-nowrap">
+          <i data-lucide="file-text" class="w-4 h-4"></i>
+          <span>Report &amp; Links</span>
+        </button>
+      </div>
+
+      <!-- Body -->
+      <div id="proj-modal-body" class="p-5 sm:p-6 overflow-y-auto flex-1 space-y-6"></div>
+    </div>
+  </div>
+
+  <!-- ==================== GLOBAL INTERACTIVE PHOTO LIGHTBOX ==================== -->
+  <div id="lightbox-modal" class="fixed inset-0 z-[60] hidden flex-col backdrop-blur-md text-[#f1f5f9]" style="background: rgba(5, 8, 16, 0.96);" role="dialog" aria-modal="true" aria-label="Photo Zoom Lightbox">
+    <!-- Top Toolbar -->
+    <div class="flex items-center justify-between px-4 sm:px-6 py-3.5 border-b border-white/10 bg-black/40 z-10">
+      <div class="flex items-center gap-2 text-xs sm:text-sm font-mono">
+        <span id="lb-counter" class="hidden px-2.5 py-1 rounded-md bg-white/10 text-slate-300 font-medium"></span>
+        <span id="lb-zoom-pct" class="px-2.5 py-1 rounded-md t-accent-soft t-accent border t-accent-border font-semibold">100%</span>
+      </div>
+
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button id="lb-zoom-out" type="button" title="Zoom Out (-)" class="p-2 rounded-lg bg-white/5 border border-white/10 hover:border-[var(--accent)] transition-colors">
+          <i data-lucide="zoom-out" class="w-4 h-4"></i>
+        </button>
+        <button id="lb-zoom-reset" type="button" title="Reset Zoom (0)" class="px-3 py-2 rounded-lg bg-white/5 border border-white/10 hover:border-[var(--accent)] text-xs font-mono transition-colors">
+          100%
+        </button>
+        <button id="lb-zoom-in" type="button" title="Zoom In (+)" class="p-2 rounded-lg bg-white/5 border border-white/10 hover:border-[var(--accent)] transition-colors">
+          <i data-lucide="zoom-in" class="w-4 h-4"></i>
+        </button>
+        <a id="lb-open-original" href="#" target="_blank" rel="noopener noreferrer" title="Open / Download Original" class="p-2 rounded-lg bg-white/5 border border-white/10 hover:border-[var(--accent)] transition-colors">
+          <i data-lucide="external-link" class="w-4 h-4"></i>
+        </a>
+        <div class="w-px h-5 bg-white/15 mx-1"></div>
+        <button id="lb-close" type="button" title="Close (Esc)" class="p-2 rounded-lg bg-white/5 border border-white/10 hover:bg-[var(--accent)] hover:border-[var(--accent)] hover:text-white transition-colors">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Stage -->
+    <div id="lb-stage" class="lightbox-stage relative flex-1 flex items-center justify-center overflow-hidden p-4">
+      <button id="lb-prev" type="button" aria-label="Previous photo" class="hidden absolute left-3 sm:left-6 z-10 p-3 rounded-full bg-black/60 border border-white/15 hover:border-[var(--accent)] transition-all">
+        <i data-lucide="chevron-left" class="w-5 h-5"></i>
+      </button>
+
+      <img
+        id="lb-img"
+        src=""
+        alt=""
+        draggable="false"
+        class="max-w-full max-h-full object-contain rounded-lg shadow-2xl transition-transform duration-150 ease-out"
+      />
+
+      <button id="lb-next" type="button" aria-label="Next photo" class="hidden absolute right-3 sm:right-6 z-10 p-3 rounded-full bg-black/60 border border-white/15 hover:border-[var(--accent)] transition-all">
+        <i data-lucide="chevron-right" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <!-- Caption Bar -->
+    <div class="px-4 sm:px-6 py-3.5 border-t border-white/10 bg-black/40 text-center">
+      <p id="lb-caption" class="text-sm text-white font-medium"></p>
+      <p class="text-[11px] text-slate-400 mt-0.5 font-mono">Scroll or double-click to zoom &bull; Drag to pan when zoomed &bull; Arrows to navigate &bull; Esc to close</p>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="fixed bottom-5 right-5 z-[70] hidden items-center gap-2.5 px-4 py-3 rounded-xl t-surface t-text text-sm font-medium shadow-2xl border t-border">
+    <i data-lucide="check-circle-2" class="w-4 h-4 t-accent"></i>
+    <span id="toast-msg"></span>
+  </div>
+
+  <!-- ==================== PORTFOLIO DATA & LOGIC ==================== -->
+  <script>
+    'use strict';
+
+    /**
+     * =========================================================================
+     * 1. THEME CONFIGURATION & PERSISTENCE
+     * =========================================================================
+     */
+    const THEMES = {
+      'midnight-cyan': { label: 'Midnight Cyan', bg: '#070b14', surface: '#0f172a', accent: '#06b6d4', text: '#94a3b8' },
+      'editorial-light': { label: 'Editorial Light', bg: '#f8fafc', surface: '#e2e8f0', accent: '#2563eb', text: '#334155' },
+      'emerald-data': { label: 'Emerald Data', bg: '#060d0a', surface: '#0d1914', accent: '#10b981', text: '#86a397' },
+      'classic-crimson': { label: 'Classic Crimson', bg: '#0c0c0d', surface: '#141416', accent: '#e0314b', text: '#8b8b93' }
+    };
+
+    function applyTheme(themeKey, save = true) {
+      const key = THEMES[themeKey] ? themeKey : 'midnight-cyan';
+      document.documentElement.setAttribute('data-theme', key);
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme) metaTheme.setAttribute('content', THEMES[key].bg);
+
+      document.getElementById('active-theme-label').textContent = THEMES[key].label;
+      document.querySelectorAll('.theme-opt').forEach(btn => {
+        const isCurrent = btn.getAttribute('data-set-theme') === key;
+        const check = btn.querySelector('.theme-check');
+        if (check) check.classList.toggle('hidden', !isCurrent);
+      });
+
+      if (save) {
+        try { localStorage.setItem('airiel-portfolio-theme', key); } catch (e) {}
+      }
+
+      // Refresh any already-applied inline SVG fallbacks to match the new theme
+      document.querySelectorAll('img[data-fallback-applied="1"]').forEach(img => {
+        const label = img.dataset.fallbackLabel || img.alt || 'Portfolio Image';
+        img.src = createThemeSvgFallback(label, key);
+      });
+    }
+
+    /**
+     * Theme-aware inline SVG placeholder for missing local images during preview
+     */
+    function createThemeSvgFallback(label, themeKey) {
+      const t = THEMES[themeKey || document.documentElement.getAttribute('data-theme') || 'midnight-cyan'];
+      const safeText = String(label).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600">
+          <defs>
+            <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+              <circle cx="2" cy="2" r="1.2" fill="${t.text}" opacity="0.22"/>
+            </pattern>
+          </defs>
+          <rect width="900" height="600" fill="${t.surface}"/>
+          <rect width="900" height="600" fill="url(#grid)"/>
+          <rect x="24" y="24" width="852" height="552" rx="18" fill="none" stroke="${t.accent}" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="8 8"/>
+          <circle cx="450" cy="255" r="34" fill="${t.accent}" fill-opacity="0.14"/>
+          <path d="M435 267l10-12 8 9 11-15 11 18h-40z" fill="${t.accent}"/>
+          <circle cx="443" cy="246" r="4" fill="${t.accent}"/>
+          <text x="450" y="325" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="20" font-weight="600" fill="${t.text}">${safeText}</text>
+          <text x="450" y="355" text-anchor="middle" font-family="monospace" font-size="13" fill="${t.accent}" opacity="0.9">LOCAL ASSET PREVIEW · READY FOR GITHUB PAGES</text>
+        </svg>
+      `.trim();
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    function attachImageFallbacks(root = document) {
+      root.querySelectorAll('img').forEach(img => {
+        if (img.dataset.fallbackBound) return;
+        img.dataset.fallbackBound = '1';
+        img.addEventListener('error', function () {
+          if (this.dataset.fallbackApplied) return;
+          this.dataset.fallbackApplied = '1';
+          const label = this.dataset.fallbackLabel || this.alt || 'Portfolio Image';
+          this.src = createThemeSvgFallback(label);
+        });
+      });
+    }
+
+    /**
+     * =========================================================================
+     * 2. ACTIVITIES_DATA — Editable SCST1133 Activities & Events
+     * =========================================================================
+     */
+    const ACTIVITIES_DATA = [
+      {
+        id: 'industrial-talk-creative-thinking',
+        category: 'Industrial Talk',
+        badge: 'Industrial Talk',
+        title: 'Industrial Talk: Creative Thinking',
+        date: '3 NOV 2026',
+        speaker: 'Dr. Zahari Othman, Director of CenT-TI',
+        venue: 'BK1, Block N28, UTM',
+        image: 'https://drshahizan.github.io/scst1133/announcements/assets/images/industry-talk.webp',
+        summary: 'An interactive session exploring Higher-Order Thinking Skills (HOTS), structured problem-solving frameworks, and metacognition, focusing on how innovative mindsets drive modern system architecture and data engineering solutions.',
+        learnings: [
+          {
+            title: 'Structured Problem-Solving & Thinking Modes',
+            detail: 'Combining Pólya’s 3-step strategy (Understand, Solve, Look Back) with critical, computational, and creative thinking to tackle complex technical challenges systematically.'
+          },
+          {
+            title: 'Metacognitive Learning',
+            detail: 'Moving from passive learning to becoming a strategic and reflective learner—actively monitoring, evaluating, and adapting problem-solving strategies in real time.'
+          },
+          {
+            title: 'Application to Cloud & Data Engineering',
+            detail: 'Applying creative thinking and root-cause analysis to design scalable cloud data pipelines, optimize resource allocation, and architect resilient systems from scratch.'
+          }
+        ],
+        report: {
+          overview: 'Delivered by Dr. Zahari Othman (Director of CenT-TI), this industrial talk explored Higher-Order Thinking Skills (HOTS), structured problem-solving frameworks, and metacognitive strategies for engineering students.',
+          reflection: 'Applying Pólya’s 3-step strategy (Understand, Solve, Look Back) directly to database design and cloud workflows ensures I evaluate scalability, bottlenecks, and trade-offs rather than settling for the first working solution.',
+          pdfUrl: 'https://github.com/airielrafieq'
+        },
+        poster: {
+          image: 'https://drshahizan.github.io/scst1133/announcements/assets/images/industry-talk.webp',
+          caption: 'Industrial Talk: Creative Thinking — Dr. Zahari Othman (3 Nov 2026, BK1 Block N28, UTM)',
+          downloadUrl: 'https://drshahizan.github.io/scst1133/announcements/assets/images/industry-talk.webp'
+        },
+        github: {
+          repoName: 'airielrafieq/scst1133-creative-thinking-report',
+          url: 'https://github.com/airielrafieq',
+          files: ['README.md', 'report/creative-thinking-reflection.pdf', 'assets/industry-talk-poster.webp'],
+          readmePreview: '# Industrial Talk: Creative Thinking\n\n- Speaker: Dr. Zahari Othman (Director of CenT-TI)\n- Venue: BK1, Block N28, UTM\n- Key Framework: Pólya 3-Step Problem Solving + HOTS + Metacognition'
+        }
+      },
+      {
+        id: 'pc-assembly-hardware-lab',
+        category: 'Workshop',
+        badge: 'SCST1133 Template · Workshop',
+        title: 'PC Assembly & Hardware Architecture Lab',
+        date: '2026',
+        speaker: 'SCST1133 — Data Engineering Ecosystem',
+        venue: 'Computer Systems Lab, Block N28, UTM',
+        image: 'images/setup.JPG',
+        summary: 'Hands-on computer system organization lab covering motherboard layout, CPU/RAM installation, storage interfaces, power delivery, and POST diagnostics. (Editable SCST1133 template).',
+        learnings: [
+          {
+            title: 'Motherboard & Bus Architecture',
+            detail: 'Mapped CPU sockets, DIMM memory channels, PCIe expansion lanes, and NVMe/SATA storage controllers.'
+          },
+          {
+            title: 'Hardware Diagnostics & Verification',
+            detail: 'Executed systematic power-on self-test (POST) checks and BIOS/UEFI telemetry verification.'
+          }
+        ],
+        report: {
+          overview: 'This lab provided hands-on experience disassembling and assembling a complete desktop workstation while documenting each hardware subsystem and its role in computer system organization.',
+          reflection: 'Working directly with physical components reinforced how CPU caches, memory channels, and I/O buses influence real-world data throughput.',
+          pdfUrl: 'https://github.com/airielrafieq'
+        },
+        poster: {
+          image: 'images/setup.JPG',
+          caption: 'PC Assembly & Hardware Architecture Lab — SCST1133 Poster',
+          downloadUrl: 'images/setup.JPG'
+        },
+        github: {
+          repoName: 'airielrafieq/scst1133-pc-assembly-lab',
+          url: 'https://github.com/airielrafieq',
+          files: ['README.md', 'report/pc-assembly-report.pdf', 'poster/hardware-lab-poster.png'],
+          readmePreview: '# PC Assembly & Hardware Architecture Lab\n\n- Course: SCST1133 — Data Engineering Ecosystem\n- Focus: Motherboard, CPU, RAM, PSU, Storage & BIOS Diagnostics'
+        }
+      },
+      {
+        id: 'industry-visit-cloud-datacenter',
+        category: 'Industrial Talk',
+        badge: 'SCST1133 Template · Industry Visit',
+        title: 'Industry Visit: Cloud & Data Center Operations',
+        date: '2026',
+        speaker: 'SCST1133 — Data Engineering Ecosystem',
+        venue: 'Enterprise Data Center & Cloud Facility',
+        image: 'images/meeting%20session.JPG',
+        summary: 'Industry exposure visit exploring enterprise server racks, redundant cooling/power architectures, cloud virtualization, and modern ETL data pipeline operations. (Editable SCST1133 template).',
+        learnings: [
+          {
+            title: 'High-Availability Infrastructure',
+            detail: 'Observed tier-level power redundancy, hot/cold aisle containment, and automated failover monitoring.'
+          },
+          {
+            title: 'Production Data Engineering Workflows',
+            detail: 'Learned how enterprise teams orchestrate cloud storage, distributed databases, and real-time analytics.'
+          }
+        ],
+        report: {
+          overview: 'An industry visit designed to connect SCST1133 classroom concepts with real-world cloud infrastructure, data center reliability, and enterprise data engineering teams.',
+          reflection: 'Seeing production server clusters and monitoring dashboards clarified how architectural decisions directly impact uptime, latency, and cost.',
+          pdfUrl: 'https://github.com/airielrafieq'
+        },
+        poster: {
+          image: 'images/meeting%20session.JPG',
+          caption: 'Industry Visit: Cloud & Data Center Operations — SCST1133 Poster',
+          downloadUrl: 'images/meeting%20session.JPG'
+        },
+        github: {
+          repoName: 'airielrafieq/scst1133-industry-visit-cloud',
+          url: 'https://github.com/airielrafieq',
+          files: ['README.md', 'report/industry-visit-report.pdf', 'poster/cloud-visit-poster.png'],
+          readmePreview: '# Industry Visit: Cloud & Data Center Operations\n\n- Course: SCST1133 — Data Engineering Ecosystem\n- Topics: High Availability, Virtualization, Cloud Data Pipelines'
+        }
+      }
+    ];
+
+    /**
+     * =========================================================================
+     * 3. PROJECTS_DATA — Real Projects from Iosafe.html & innomath.html
+     * =========================================================================
+     */
+    const PROJECTS_DATA = [
+      {
+        id: 'iosafe',
+        categoryLabel: '01 — Foundational IoT Project (Matriculation)',
+        title: 'IoSafe — Student Safety IoT System',
+        shortDesc: 'An ESP32-based SOS and fall-detection concept developed during matriculation that integrates hardware alerts with database notifications.',
+        course: 'CT115 / CT125',
+        platform: 'ESP32 · Firebase',
+        role: 'Team Leader',
+        standalonePage: 'Iosafe.html',
+        poster: 'images/posteriosafe.png',
+        problem: 'Students living in hostels or colleges may not be able to call for help quickly during an emergency such as a fall, an accident or a safety threat.',
+        solution: 'IoSafe uses an ESP32 microcontroller and sensors to support manual SOS activation and fall or impact detection alongside real-time location tracking for wardens.',
+        contributions: [
+          { title: 'Hardware Prototyping', desc: 'Explored ESP32 hardware, sensor wiring, and circuit architecture.' },
+          { title: 'Detection Logic', desc: 'Developed logic for manual SOS buttons and automatic impact/fall triggers.' },
+          { title: 'Web & Database', desc: 'Integrated Firebase to store emergency logs and display warden alerts.' },
+          { title: 'System Design', desc: 'Designed communication flows connecting students, wardens, and location data.' }
+        ],
+        keyLearning: 'IoT architecture, embedded systems, sensor integration, system design, and real-world safety problem-solving.',
+        photos: [
+          { src: 'images/posteriosafe.png', caption: 'IoSafe — Student Safety IoT System Poster' },
+          { src: 'images/setup.JPG', caption: 'ESP32 & Circuit Wiring — Breadboard layout connecting emergency push buttons, sensors, and status indicators.' },
+          { src: 'images/wiring.JPG', caption: 'Wiring & Sensor Calibration — Integration of sensors configured for automatic incident and fall detection.' },
+          { src: 'images/meeting%20session.JPG', caption: 'Development Session — Collaborative testing and troubleshooting hardware behavior with real-time Firebase syncing.' }
+        ],
+        links: [
+          { label: 'View Report PDF in New Tab', meta: 'CT125_16_P72.pdf ↗', url: 'artifacts/CT125_16_P72.pdf' },
+          { label: 'Interactive Figma Prototype', meta: 'Open Figma ↗', url: 'https://www.figma.com/proto/5IOFSxGZLOmyzNg72ksN2p/iosafe--Community-?node-id=3-1288&p=f&t=TUGlfXGeeuXaWDKN-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1' },
+          { label: 'GitHub Profile', meta: 'github.com/airielrafieq ↗', url: 'https://github.com/airielrafieq' }
+        ]
+      },
+      {
+        id: 'innomath',
+        categoryLabel: '02 — Foundational IoT & Web',
+        title: 'IoT Smart Math Challenge',
+        shortDesc: 'An interactive quiz system using microcontroller integration paired with a live web leaderboard to make mathematics practice more engaging.',
+        course: 'InnoMath 2025',
+        platform: 'ESP32 · Firebase · Web',
+        role: 'Developer',
+        standalonePage: 'innomath.html',
+        poster: 'images/IoT%20Smart%20Math%20Challenge%20Poster.png',
+        problem: 'Traditional mathematics drills can feel repetitive and fail to give students immediate, engaging feedback during practice.',
+        solution: 'The system uses an I2C LCD to display mathematical questions, a 4×4 keypad for answers, and a buzzer for instant feedback, paired with a Firebase-backed web app for player registration and live leaderboards.',
+        contributions: [
+          { title: 'Concept & Design', desc: 'Developed the concept of an interactive IoT mathematics challenge.' },
+          { title: 'Hardware Integration', desc: 'Programmed ESP32, I2C LCD, 4×4 matrix keypad, and buzzer feedback.' },
+          { title: 'Web Development', desc: 'Built user registration, live quiz support, and real-time leaderboard pages.' },
+          { title: 'Cloud & Data', desc: 'Integrated Firebase real-time database and managed live score handling.' }
+        ],
+        keyLearning: 'Microcontroller programming, web development, database integration, data handling, and real-time hardware debugging.',
+        photos: [
+          { src: 'images/IoT%20Smart%20Math%20Challenge%20Poster.png', caption: 'IoT Smart Math Challenge — Official InnoMath 2025 Poster' }
+        ],
+        links: [
+          { label: 'View InnoMath 2025 E-Poster', meta: 'PDF ↗', url: 'images/Shin-chan%20group%20e-poster.pdf' },
+          { label: 'Watch Video Demonstration', meta: 'Google Drive ↗', url: 'https://drive.google.com/file/d/1Q7OXmVhhHLWHkp21j_22JaUSJQe2-PJ9/view?usp=share_link' },
+          { label: 'Try Live Web Application', meta: 'Firebase Web App ↗', url: 'https://iotmathspeedchallenge.web.app' },
+          { label: 'GitHub Profile', meta: 'github.com/airielrafieq ↗', url: 'https://github.com/airielrafieq' }
+        ]
+      }
+    ];
+
+    /**
+     * =========================================================================
+     * 4. RENDER FEATURED PROJECTS
+     * =========================================================================
+     */
+    function renderProjects() {
+      const grid = document.getElementById('projects-grid');
+      grid.innerHTML = PROJECTS_DATA.map(proj => `
+        <article class="group flex flex-col rounded-2xl t-surface border t-border overflow-hidden hover:border-[var(--accent)] transition-all duration-300 shadow-sm">
+          <!-- Zoomable Poster -->
+          <div
+            class="zoomable-wrap aspect-[16/10] t-surface-alt border-b t-border"
+            data-zoom-group="projects"
+            data-zoom-caption="${proj.title} — Official Poster"
+            tabindex="0"
+            role="button"
+            aria-label="Zoom ${proj.title} poster"
+          >
+            <img
+              src="${proj.poster}"
+              alt="${proj.title} poster"
+              data-fallback-label="${proj.poster}"
+              loading="lazy"
+              class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+            />
+            <span class="zoom-badge">
+              <i data-lucide="zoom-in" class="w-3.5 h-3.5"></i>
+              Click to zoom
+            </span>
+          </div>
+
+          <!-- Content -->
+          <div class="p-6 flex-1 flex flex-col">
+            <span class="block font-mono text-[0.7rem] font-medium uppercase tracking-[0.14em] t-accent mb-2">${proj.categoryLabel}</span>
+            <h3 class="font-display text-xl font-bold t-text mb-2.5">${proj.title}</h3>
+            <p class="text-sm t-muted mb-6 flex-1 leading-relaxed">${proj.shortDesc}</p>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t t-border">
+              <button
+                type="button"
+                data-open-project="${proj.id}"
+                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl t-btn-primary text-xs font-semibold uppercase tracking-[0.11em] transition-colors"
+              >
+                <span>View Case Study</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </button>
+              <a
+                href="${proj.standalonePage}"
+                class="font-mono text-xs t-muted hover:text-[var(--accent)] transition-colors"
+              >
+                ${proj.standalonePage} &nearr;
+              </a>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      grid.querySelectorAll('[data-open-project]').forEach(btn => {
+        btn.addEventListener('click', () => openProjectModal(btn.getAttribute('data-open-project'), 'overview'));
+      });
+
+      attachImageFallbacks(grid);
+      bindZoomables(grid);
+      lucide.createIcons();
+    }
+
+    /**
+     * =========================================================================
+     * 5. RENDER ACTIVITIES & EVENTS
+     * =========================================================================
+     */
+    let activeActivityCategory = 'All';
+
+    function renderActivities() {
+      const list = document.getElementById('activities-list');
+      const filtered = activeActivityCategory === 'All'
+        ? ACTIVITIES_DATA
+        : ACTIVITIES_DATA.filter(a => a.category === activeActivityCategory);
+
+      if (!filtered.length) {
+        list.innerHTML = `<div class="p-10 rounded-2xl t-surface border t-border text-center t-muted text-sm">No activities in this category yet.</div>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map(act => `
+        <article class="grid grid-cols-1 lg:grid-cols-[300px_1fr] gap-6 lg:gap-8 p-5 sm:p-6 rounded-2xl t-surface border t-border hover:border-[var(--accent)] transition-colors items-start">
+          <!-- Zoomable Photo -->
+          <div
+            class="zoomable-wrap rounded-xl t-surface-alt border t-border aspect-[16/11] lg:aspect-[4/3]"
+            data-zoom-group="activities"
+            data-zoom-caption="${act.title} — ${act.date} (${act.venue})"
+            tabindex="0"
+            role="button"
+            aria-label="Zoom ${act.title} photo"
+          >
+            <img
+              src="${act.image}"
+              alt="${act.title}"
+              data-fallback-label="${act.image}"
+              loading="lazy"
+              class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+            />
+            <span class="zoom-badge">
+              <i data-lucide="zoom-in" class="w-3.5 h-3.5"></i>
+              Click to zoom
+            </span>
+          </div>
+
+          <!-- Details -->
+          <div class="flex flex-col">
+            <span class="inline-block self-start px-2.5 py-0.5 rounded-md t-accent-soft t-accent border t-accent-border font-mono text-[11px] font-semibold uppercase tracking-wider mb-2.5">${act.badge}</span>
+            <h3 class="font-display text-xl sm:text-2xl font-bold t-text mb-1.5">${act.title}</h3>
+            <p class="font-mono text-xs t-muted mb-4">
+              ${act.date} &nbsp;/&nbsp; ${act.speaker} &nbsp;/&nbsp; ${act.venue}
+            </p>
+            <p class="t-text-soft text-sm sm:text-[0.95rem] leading-relaxed mb-5">${act.summary}</p>
+
+            <!-- 3 Direct Action Buttons -->
+            <div class="flex flex-wrap items-center gap-2.5 pt-4 border-t t-border">
+              <button type="button" data-act-open="${act.id}" data-act-target="report" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl t-btn-primary text-xs font-semibold uppercase tracking-[0.1em] transition-colors">
+                <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+                <span>View Report</span>
+              </button>
+              <button type="button" data-act-open="${act.id}" data-act-target="poster" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl t-btn-outline text-xs font-semibold uppercase tracking-[0.1em] transition-colors">
+                <i data-lucide="image" class="w-3.5 h-3.5"></i>
+                <span>View Poster</span>
+              </button>
+              <button type="button" data-act-open="${act.id}" data-act-target="github" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl t-btn-outline text-xs font-semibold uppercase tracking-[0.1em] transition-colors">
+                <i data-lucide="github" class="w-3.5 h-3.5"></i>
+                <span>GitHub Report</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      list.querySelectorAll('[data-act-open]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          openActivityModal(btn.getAttribute('data-act-open'), btn.getAttribute('data-act-target'));
+        });
+      });
+
+      attachImageFallbacks(list);
+      bindZoomables(list);
+      lucide.createIcons();
+    }
+
+    /**
+     * =========================================================================
+     * 6. ACTIVITY VIEWER MODAL (Report / Poster / GitHub Report)
+     * =========================================================================
+     */
+    let currentActivity = null;
+    let currentActivityTab = 'report';
+
+    function openActivityModal(id, tab = 'report') {
+      currentActivity = ACTIVITIES_DATA.find(a => a.id === id);
+      if (!currentActivity) return;
+
+      document.getElementById('act-modal-category').textContent = currentActivity.category;
+      document.getElementById('act-modal-meta').textContent = `${currentActivity.date} · ${currentActivity.venue}`;
+      document.getElementById('act-modal-title').textContent = currentActivity.title;
+
+      currentActivityTab = tab;
+      updateActivityTabs();
+      renderActivityModalBody();
+
+      const modal = document.getElementById('activity-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeActivityModal() {
+      const modal = document.getElementById('activity-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      if (!lbState.isOpen) document.body.style.overflow = '';
+    }
+
+    function updateActivityTabs() {
+      document.querySelectorAll('.act-tab-btn').forEach(btn => {
+        const active = btn.getAttribute('data-act-tab') === currentActivityTab;
+        btn.style.borderColor = active ? 'var(--accent)' : 'transparent';
+        btn.style.color = active ? 'var(--text)' : 'var(--muted)';
+      });
+    }
+
+    function renderActivityModalBody() {
+      if (!currentActivity) return;
+      const body = document.getElementById('act-modal-body');
+
+      if (currentActivityTab === 'report') {
+        body.innerHTML = `
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div class="p-4 rounded-xl t-surface-alt border t-border">
+              <span class="block font-mono text-[11px] font-semibold uppercase tracking-[0.14em] t-accent mb-2">Overview</span>
+              <p class="text-sm t-text-soft leading-relaxed">${currentActivity.report.overview}</p>
+            </div>
+            <div class="p-4 rounded-xl t-surface-alt border t-border">
+              <span class="block font-mono text-[11px] font-semibold uppercase tracking-[0.14em] t-accent mb-2">Personal Reflection</span>
+              <p class="text-sm t-text-soft leading-relaxed">${currentActivity.report.reflection}</p>
+            </div>
+          </div>
+
+          <div class="p-5 rounded-xl t-surface-alt border t-border">
+            <span class="block font-mono text-[11px] font-semibold uppercase tracking-[0.14em] t-muted mb-3">Key Takeaways &amp; Learnings</span>
+            <ul class="space-y-3">
+              ${currentActivity.learnings.map(l => `
+                <li class="pt-3 first:pt-0 border-t first:border-t-0 t-border text-sm t-text-soft">
+                  <strong class="t-text font-semibold">${l.title}:</strong> ${l.detail}
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-4 p-4 rounded-xl t-accent-soft border t-accent-border">
+            <div>
+              <div class="text-sm font-semibold t-text">Full Report Document</div>
+              <div class="text-xs t-muted font-mono">${currentActivity.speaker} &middot; ${currentActivity.date}</div>
+            </div>
+            <a href="${currentActivity.report.pdfUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl t-btn-primary text-xs font-semibold uppercase tracking-[0.11em] transition-colors">
+              <span>Open Full Report</span>
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        `;
+      } else if (currentActivityTab === 'poster') {
+        const p = currentActivity.poster;
+        body.innerHTML = `
+          <div class="flex flex-col items-center space-y-4">
+            <div id="act-poster-trigger" class="zoomable-wrap w-full max-w-xl rounded-xl t-surface-alt border t-border">
+              <img src="${p.image}" alt="${p.caption}" data-fallback-label="${p.image}" class="w-full max-h-[52vh] object-contain mx-auto" />
+              <span class="zoom-badge"><i data-lucide="zoom-in" class="w-3.5 h-3.5"></i> Click to zoom fullscreen</span>
+            </div>
+            <p class="text-sm t-muted text-center">${p.caption}</p>
+            <div class="flex flex-wrap gap-3">
+              <button id="act-poster-zoom-btn" type="button" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl t-btn-primary text-xs font-semibold uppercase tracking-[0.11em] transition-colors">
+                <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+                <span>Zoom Fullscreen</span>
+              </button>
+              <a href="${p.downloadUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl t-btn-outline text-xs font-semibold uppercase tracking-[0.11em] transition-colors">
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                <span>Open Original Poster</span>
+              </a>
+            </div>
+          </div>
+        `;
+        attachImageFallbacks(body);
+        const launchPosterZoom = () => {
+          const imgEl = body.querySelector('#act-poster-trigger img');
+          openLightbox([{ src: imgEl.src, caption: p.caption }], 0);
+        };
+        document.getElementById('act-poster-trigger').addEventListener('click', launchPosterZoom);
+        document.getElementById('act-poster-zoom-btn').addEventListener('click', launchPosterZoom);
+      } else if (currentActivityTab === 'github') {
+        const g = currentActivity.github;
+        body.innerHTML = `
+          <div class="space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 rounded-xl t-surface-alt border t-border">
+              <div class="flex items-center gap-3.5">
+                <div class="p-2.5 rounded-xl t-surface border t-border t-accent">
+                  <i data-lucide="github" class="w-6 h-6"></i>
+                </div>
+                <div>
+                  <div class="font-mono text-[11px] uppercase tracking-[0.14em] t-muted">GitHub Repository</div>
+                  <div class="text-sm sm:text-base font-semibold font-mono t-text">${g.repoName}</div>
+                </div>
+              </div>
+              <a href="${g.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl t-btn-primary text-xs font-semibold uppercase tracking-[0.11em] transition-colors">
+                <span>Open on GitHub &nearr;</span>
+              </a>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div class="p-4 rounded-xl t-surface-alt border t-border">
+                <span class="block font-mono text-[11px] font-semibold uppercase tracking-[0.14em] t-muted mb-3">Repository File Tree</span>
+                <ul class="space-y-2 font-mono text-xs t-text-soft">
+                  ${g.files.map(f => `
+                    <li class="flex items-center gap-2 py-1.5 border-b last:border-b-0 t-border">
+                      <i data-lucide="file-code" class="w-3.5 h-3.5 t-accent shrink-0"></i>
+                      <span>${f}</span>
+                    </li>
+                  `).join('')}
+                </ul>
+              </div>
+              <div class="p-4 rounded-xl t-surface-alt border t-border">
+                <span class="block font-mono text-[11px] font-semibold uppercase tracking-[0.14em] t-muted mb-3">README.md Preview</span>
+                <pre class="font-mono text-xs t-text-soft whitespace-pre-wrap leading-relaxed">${g.readmePreview}</pre>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      lucide.createIcons();
+    }
+
+    /**
+     * =========================================================================
+     * 7. PROJECT CASE STUDY MODAL
+     * =========================================================================
+     */
+    let currentProject = null;
+    let currentProjectTab = 'overview';
+
+    function openProjectModal(id, tab = 'overview') {
+      currentProject = PROJECTS_DATA.find(p => p.id === id);
+      if (!currentProject) return;
+
+      document.getElementById('proj-modal-label').textContent = `${currentProject.course} · ${currentProject.platform} · ${currentProject.role}`;
+      document.getElementById('proj-modal-title').textContent = currentProject.title;
+
+      currentProjectTab = tab;
+      updateProjectTabs();
+      renderProjectModalBody();
+
+      const modal = document.getElementById('project-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeProjectModal() {
+      const modal = document.getElementById('project-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      if (!lbState.isOpen) document.body.style.overflow = '';
+    }
+
+    function updateProjectTabs() {
+      document.querySelectorAll('.proj-tab-btn').forEach(btn => {
+        const active = btn.getAttribute('data-proj-tab') === currentProjectTab;
+        btn.style.borderColor = active ? 'var(--accent)' : 'transparent';
+        btn.style.color = active ? 'var(--text)' : 'var(--muted)';
+      });
+    }
+
+    function renderProjectModalBody() {
+      if (!currentProject) return;
+      const body = document.getElementById('proj-modal-body');
+
+      if (currentProjectTab === 'overview') {
+        body.innerHTML = `
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div class="p-4 rounded-xl t-surface-alt border t-border">
+              <span class="block font-mono text-[11px] font-semibold uppercase tracking-[0.14em] t-accent mb-2">The Problem</span>
+              <p class="text-sm t-text-soft leading-relaxed">${currentProject.problem}</p>
+            </div>
+            <div class="p-4 rounded-xl t-surface-alt border t-border">
+              <span class="block font-mono text-[11px] font-semibold uppercase tracking-[0.14em] t-accent mb-2">The Solution</span>
+              <p class="text-sm t-text-soft leading-relaxed">${currentProject.solution}</p>
+            </div>
+          </div>
+
+          <div>
+            <span class="block font-mono text-[11px] font-semibold uppercase tracking-[0.14em] t-muted mb-3">My Contributions</span>
+            <div class="grid sm:grid-cols-2 gap-3">
+              ${currentProject.contributions.map(c => `
+                <div class="p-4 rounded-xl t-surface-alt border t-border">
+                  <h4 class="font-display text-sm font-bold t-text mb-1">${c.title}</h4>
+                  <p class="text-xs t-muted leading-relaxed">${c.desc}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="pl-4 border-l-2" style="border-color: var(--accent);">
+            <span class="block font-mono text-[11px] font-semibold uppercase tracking-[0.14em] t-accent mb-1">Key Learning</span>
+            <p class="text-sm t-muted">${currentProject.keyLearning}</p>
+          </div>
+        `;
+      } else if (currentProjectTab === 'media') {
+        body.innerHTML = `
+          <p class="text-xs t-muted font-mono">Click any photo or poster below to open the interactive Zoom Lightbox.</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            ${currentProject.photos.map((photo, idx) => `
+              <div class="proj-photo-trigger zoomable-wrap rounded-xl t-surface-alt border t-border aspect-[16/10]" data-photo-idx="${idx}" tabindex="0" role="button">
+                <img src="${photo.src}" alt="${photo.caption}" data-fallback-label="${photo.src}" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
+                <span class="zoom-badge"><i data-lucide="zoom-in" class="w-3.5 h-3.5"></i> Zoom</span>
+              </div>
+            `).join('')}
+          </div>
+        `;
+        attachImageFallbacks(body);
+        body.querySelectorAll('.proj-photo-trigger').forEach(el => {
+          el.addEventListener('click', () => {
+            const idx = parseInt(el.getAttribute('data-photo-idx'), 10);
+            const imgs = Array.from(body.querySelectorAll('.proj-photo-trigger img')).map((img, i) => ({
+              src: img.src,
+              caption: currentProject.photos[i].caption
+            }));
+            openLightbox(imgs, idx);
+          });
+        });
+      } else if (currentProjectTab === 'links') {
+        body.innerHTML = `
+          <div class="border-t t-border">
+            ${currentProject.links.map(link => `
+              <a href="${link.url}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-4 py-4 border-b t-border hover:text-[var(--accent)] hover:pl-2 transition-all">
+                <span class="text-sm font-medium">${link.label}</span>
+                <span class="text-xs t-muted font-mono">${link.meta}</span>
+              </a>
+            `).join('')}
+          </div>
+          <div class="pt-2">
+            <a href="${currentProject.standalonePage}" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl t-btn-outline text-xs font-semibold uppercase tracking-[0.11em] transition-colors">
+              Open Standalone Page (${currentProject.standalonePage}) &nearr;
+            </a>
+          </div>
+        `;
+      }
+
+      lucide.createIcons();
+    }
+
+    /**
+     * =========================================================================
+     * 8. GLOBAL INTERACTIVE PHOTO LIGHTBOX (Zoom, Pan, Wheel, Double-Click)
+     * =========================================================================
+     */
+    const lbState = {
+      isOpen: false,
+      items: [],
+      index: 0,
+      scale: 1,
+      minScale: 0.5,
+      maxScale: 4,
+      tx: 0,
+      ty: 0,
+      dragging: false,
+      startX: 0,
+      startY: 0
+    };
+
+    const lbModal = document.getElementById('lightbox-modal');
+    const lbStage = document.getElementById('lb-stage');
+    const lbImg = document.getElementById('lb-img');
+    const lbCaption = document.getElementById('lb-caption');
+    const lbZoomPct = document.getElementById('lb-zoom-pct');
+    const lbCounter = document.getElementById('lb-counter');
+    const lbPrev = document.getElementById('lb-prev');
+    const lbNext = document.getElementById('lb-next');
+    const lbOpenOriginal = document.getElementById('lb-open-original');
+
+    function openLightbox(items, startIndex = 0) {
+      lbState.isOpen = true;
+      lbState.items = items;
+      lbState.index = startIndex;
+      resetLightboxZoom();
+      renderLightboxSlide();
+
+      lbModal.classList.remove('hidden');
+      lbModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      lbState.isOpen = false;
+      lbModal.classList.add('hidden');
+      lbModal.classList.remove('flex');
+      const otherModalOpen =
+        !document.getElementById('activity-modal').classList.contains('hidden') ||
+        !document.getElementById('project-modal').classList.contains('hidden');
+      if (!otherModalOpen) document.body.style.overflow = '';
+    }
+
+    function renderLightboxSlide() {
+      const current = lbState.items[lbState.index];
+      if (!current) return;
+      lbImg.src = current.src;
+      lbImg.alt = current.caption || 'Zoomed photo';
+      lbCaption.textContent = current.caption || '';
+      lbOpenOriginal.href = current.src;
+
+      const multi = lbState.items.length > 1;
+      lbPrev.classList.toggle('hidden', !multi);
+      lbNext.classList.toggle('hidden', !multi);
+      lbCounter.classList.toggle('hidden', !multi);
+      if (multi) lbCounter.textContent = `${lbState.index + 1} / ${lbState.items.length}`;
+    }
+
+    function applyLightboxTransform() {
+      lbImg.style.transform = `translate(${lbState.tx}px, ${lbState.ty}px) scale(${lbState.scale})`;
+      lbZoomPct.textContent = `${Math.round(lbState.scale * 100)}%`;
+
+      if (lbState.scale > 1) {
+        lbImg.classList.toggle('cursor-grabbing', lbState.dragging);
+        lbImg.classList.toggle('cursor-grab', !lbState.dragging);
+      } else {
+        lbImg.classList.remove('cursor-grab', 'cursor-grabbing');
+      }
+    }
+
+    function resetLightboxZoom() {
+      lbState.scale = 1;
+      lbState.tx = 0;
+      lbState.ty = 0;
+      applyLightboxTransform();
+    }
+
+    function adjustLightboxZoom(delta) {
+      lbState.scale = Math.min(lbState.maxScale, Math.max(lbState.minScale, +(lbState.scale + delta).toFixed(2)));
+      if (lbState.scale <= 1) {
+        lbState.tx = 0;
+        lbState.ty = 0;
+      }
+      applyLightboxTransform();
+    }
+
+    function stepLightbox(dir) {
+      if (lbState.items.length <= 1) return;
+      lbState.index = (lbState.index + dir + lbState.items.length) % lbState.items.length;
+      resetLightboxZoom();
+      renderLightboxSlide();
+    }
+
+    function bindZoomables(root = document) {
+      root.querySelectorAll('.zoomable-wrap[data-zoom-group]').forEach(wrap => {
+        if (wrap.dataset.zoomBound) return;
+        wrap.dataset.zoomBound = '1';
+
+        const trigger = () => {
+          const group = wrap.getAttribute('data-zoom-group');
+          const groupEls = Array.from(document.querySelectorAll(`.zoomable-wrap[data-zoom-group="${group}"]`));
+          const items = groupEls.map(el => {
+            const img = el.querySelector('img');
+            return {
+              src: img ? img.src : '',
+              caption: el.getAttribute('data-zoom-caption') || (img ? img.alt : '')
+            };
+          });
+          const idx = groupEls.indexOf(wrap);
+          openLightbox(items, Math.max(0, idx));
+        };
+
+        wrap.addEventListener('click', trigger);
+        wrap.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            trigger();
+          }
+        });
+      });
+    }
+
+    // Lightbox Listeners
+    document.getElementById('lb-zoom-in').addEventListener('click', () => adjustLightboxZoom(0.25));
+    document.getElementById('lb-zoom-out').addEventListener('click', () => adjustLightboxZoom(-0.25));
+    document.getElementById('lb-zoom-reset').addEventListener('click', resetLightboxZoom);
+    document.getElementById('lb-close').addEventListener('click', closeLightbox);
+    lbPrev.addEventListener('click', () => stepLightbox(-1));
+    lbNext.addEventListener('click', () => stepLightbox(1));
+
+    lbImg.addEventListener('dblclick', () => {
+      if (lbState.scale > 1) resetLightboxZoom();
+      else { lbState.scale = 2; applyLightboxTransform(); }
+    });
+
+    lbStage.addEventListener('wheel', e => {
+      if (!lbState.isOpen) return;
+      e.preventDefault();
+      adjustLightboxZoom(e.deltaY < 0 ? 0.2 : -0.2);
+    }, { passive: false });
+
+    function startPan(x, y) {
+      if (lbState.scale <= 1) return;
+      lbState.dragging = true;
+      lbState.startX = x - lbState.tx;
+      lbState.startY = y - lbState.ty;
+      lbImg.style.transition = 'none';
+      applyLightboxTransform();
+    }
+    function movePan(x, y) {
+      if (!lbState.dragging) return;
+      lbState.tx = x - lbState.startX;
+      lbState.ty = y - lbState.startY;
+      applyLightboxTransform();
+    }
+    function endPan() {
+      if (!lbState.dragging) return;
+      lbState.dragging = false;
+      lbImg.style.transition = '';
+      applyLightboxTransform();
+    }
+
+    lbImg.addEventListener('mousedown', e => { e.preventDefault(); startPan(e.clientX, e.clientY); });
+    window.addEventListener('mousemove', e => movePan(e.clientX, e.clientY));
+    window.addEventListener('mouseup', endPan);
+
+    lbImg.addEventListener('touchstart', e => {
+      if (e.touches.length === 1) startPan(e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: true });
+    window.addEventListener('touchmove', e => {
+      if (lbState.dragging && e.touches.length === 1) movePan(e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: true });
+    window.addEventListener('touchend', endPan);
+
+    lbStage.addEventListener('click', e => {
+      if (e.target === lbStage) closeLightbox();
+    });
+
+    /**
+     * =========================================================================
+     * 9. TOAST, NAVIGATION, THEME SWITCHER & INITIALIZATION
+     * =========================================================================
+     */
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add('hidden');
+        el.classList.remove('flex');
+      }, 2400);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Load saved theme or default to midnight-cyan
+      let savedTheme = 'midnight-cyan';
+      try { savedTheme = localStorage.getItem('airiel-portfolio-theme') || 'midnight-cyan'; } catch (e) {}
+      applyTheme(savedTheme, false);
+
+      // Theme Switcher Dropdown
+      const themeBtn = document.getElementById('theme-menu-btn');
+      const themeDropdown = document.getElementById('theme-dropdown');
+      themeBtn.addEventListener('click', e => {
+        e.stopPropagation();
+        const isHidden = themeDropdown.classList.toggle('hidden');
+        themeBtn.setAttribute('aria-expanded', isHidden ? 'false' : 'true');
+      });
+      document.querySelectorAll('.theme-opt').forEach(opt => {
+        opt.addEventListener('click', () => {
+          const t = opt.getAttribute('data-set-theme');
+          applyTheme(t, true);
+          themeDropdown.classList.add('hidden');
+          themeBtn.setAttribute('aria-expanded', 'false');
+          showToast(`Theme switched to ${THEMES[t].label}`);
+        });
+      });
+      document.addEventListener('click', e => {
+        if (!document.getElementById('theme-switcher-wrap').contains(e.target)) {
+          themeDropdown.classList.add('hidden');
+          themeBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      // Render dynamic content
+      renderProjects();
+      renderActivities();
+      attachImageFallbacks(document);
+      bindZoomables(document);
+
+      // Mobile Menu
+      const menuBtn = document.getElementById('menu-btn');
+      const mobileNav = document.getElementById('mobile-nav');
+      menuBtn.addEventListener('click', () => {
+        const isOpen = !mobileNav.classList.toggle('hidden');
+        menuBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      });
+      document.querySelectorAll('.mobile-link').forEach(a => {
+        a.addEventListener('click', () => {
+          mobileNav.classList.add('hidden');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      // Activity Filters
+      document.querySelectorAll('.act-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeActivityCategory = btn.getAttribute('data-category');
+          document.querySelectorAll('.act-filter-btn').forEach(b => {
+            const active = b === btn;
+            b.classList.toggle('t-btn-primary', active);
+            b.classList.toggle('t-btn-outline', !active);
+          });
+          renderActivities();
+        });
+      });
+
+      // Activity Modal Listeners
+      document.getElementById('close-activity-modal').addEventListener('click', closeActivityModal);
+      document.getElementById('activity-modal').addEventListener('click', e => {
+        if (e.target.id === 'activity-modal') closeActivityModal();
+      });
+      document.querySelectorAll('.act-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentActivityTab = btn.getAttribute('data-act-tab');
+          updateActivityTabs();
+          renderActivityModalBody();
+        });
+      });
+
+      // Project Modal Listeners
+      document.getElementById('close-project-modal').addEventListener('click', closeProjectModal);
+      document.getElementById('project-modal').addEventListener('click', e => {
+        if (e.target.id === 'project-modal') closeProjectModal();
+      });
+      document.querySelectorAll('.proj-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentProjectTab = btn.getAttribute('data-proj-tab');
+          updateProjectTabs();
+          renderProjectModalBody();
+        });
+      });
+
+      // Copy Email
+      document.getElementById('copy-email-btn').addEventListener('click', () => {
+        const email = 'muhammadairielrafieq@graduate.utm.my';
+        const temp = document.createElement('input');
+        temp.value = email;
+        document.body.appendChild(temp);
+        temp.select();
+        try {
+          document.execCommand('copy');
+          showToast(`Copied: ${email}`);
+        } catch (err) {
+          showToast(email);
+        }
+        document.body.removeChild(temp);
+      });
+
+      // Active Nav Highlight + Scroll Reveal
+      if ('IntersectionObserver' in window) {
+        const navMap = {};
+        document.querySelectorAll('.nav-link').forEach(a => {
+          navMap[a.getAttribute('data-nav')] = a;
+        });
+        const spy = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            Object.values(navMap).forEach(el => {
+              el.style.color = 'var(--muted)';
+            });
+            const activeLink = navMap[entry.target.id];
+            if (activeLink) activeLink.style.color = 'var(--accent)';
+          });
+        }, { rootMargin: '-40% 0px -55% 0px' });
+        document.querySelectorAll('main section[id]').forEach(sec => spy.observe(sec));
+
+        const rev = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in');
+              rev.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.05 });
+        document.querySelectorAll('.reveal').forEach(el => rev.observe(el));
+      } else {
+        document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+      }
+
+      // Keyboard Shortcuts
+      document.addEventListener('keydown', e => {
+        if (lbState.isOpen) {
+          if (e.key === 'Escape') closeLightbox();
+          else if (e.key === 'ArrowLeft') stepLightbox(-1);
+          else if (e.key === 'ArrowRight') stepLightbox(1);
+          else if (e.key === '+' || e.key === '=') adjustLightboxZoom(0.25);
+          else if (e.key === '-') adjustLightboxZoom(-0.25);
+          else if (e.key === '0') resetLightboxZoom();
+        } else if (!document.getElementById('activity-modal').classList.contains('hidden')) {
+          if (e.key === 'Escape') closeActivityModal();
+        } else if (!document.getElementById('project-modal').classList.contains('hidden')) {
+          if (e.key === 'Escape') closeProjectModal();
+        }
+      });
+
+      lucide.createIcons();
+    });
+  </script>
 </body>
 </html>
